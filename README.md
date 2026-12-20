@@ -1,36 +1,139 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TokenTuner — LLM Cost Optimizer
 
-## Getting Started
+TokenTuner is a web application that helps users estimate monthly spending on large language model (LLM) workloads and explore potential cost-saving opportunities.
 
-First, run the development server:
+Users can enter workload details, compare model pricing, estimate savings from prompt caching and batch processing, and save or share their reports.
+
+## Features
+
+- Add and analyze LLM workloads.
+- Estimate monthly input and output token costs.
+- Compare supported model pricing.
+- Explore potential savings from model selection, prompt caching, and batch processing.
+- Display estimated monthly and annual savings.
+- Save reports using Supabase.
+- Share reports through public links.
+- Send report links by email using Resend.
+- Validate structured workload information using Zod.
+- Preserve workload form data locally in the browser.
+
+AI-powered workload intake is optional. Manual workload entry remains available when the AI service is unavailable or has no API credits.
+
+## Technology Stack
+
+- Next.js with App Router
+- TypeScript
+- React
+- Tailwind CSS
+- Supabase
+- Resend
+- OpenAI API for optional workload intake
+- Zod for validation
+- Vitest for automated tests
+- Recharts for charts
+
+## Requirements
+
+Install the following before running the project:
+
+- Node.js 22 or a compatible supported version
+- npm
+- Git
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/mihirsomwanshi-lgtm/token-tuner.git
+cd token-tuner
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+## Environment Variables
+
+Create a file named `.env.local` in the project root.
+
+Add the following variables using your own service credentials:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
+SUPABASE_SECRET_KEY=
+RESEND_API_KEY=
+OPENAI_API_KEY=
+```
+
+The Supabase secret key must only be used on the server. Never expose secret keys in frontend code or commit `.env.local` to GitHub.
+
+OpenAI API access is optional for manual workload analysis. AI intake requires a valid API key and available API credits.
+
+## Run Locally
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+The analyzer is available at:
+
+[http://localhost:3000/analyzer](http://localhost:3000/analyzer)
+
+## Testing
+
+Run the automated test suite:
+
+```bash
+npx vitest run
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Run ESLint:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run lint
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Create a production build:
 
-## Learn More
+```bash
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Project Documentation
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Additional project documentation is available in the repository:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `ARCHITECTURE.md` — application architecture.
+- `BUILD_LOG.md` — development progress.
+- `MODEL_TIERS.md` — model comparison assumptions.
+- `PRICING_SOURCES.md` — pricing references.
+- `PROMPTS.md` — AI intake prompt documentation.
+- `TESTS.md` — testing documentation.
+- `RETRO.md` — project retrospective.
+- `GTM.md` — go-to-market strategy.
+- `UNIT_ECONOMICS.md` — unit economics.
+- `CUSTOMER_CONVERSATIONS.md` — genuine customer interview notes.
+- `LANDING_COPY.md` — landing page copy.
+- `METRICS.md` — product metrics.
 
-## Deploy on Vercel
+## Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+TokenTuner can be deployed using a Next.js-compatible hosting platform such as [Vercel](https://vercel.com/).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Configure the required environment variables in the hosting platform before deployment. Do not upload `.env.local` or commit API secrets.
+
+For more information, see the [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying).
+
+## Important Notes
+
+TokenTuner provides estimates based on its configured model pricing and optimization assumptions. Actual costs may differ depending on provider pricing, usage patterns, caching eligibility, batch availability, and model performance.
+
+Model recommendations should be evaluated against workload quality requirements before being used in production.
