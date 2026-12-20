@@ -71,3 +71,15 @@
 - Verified all 17 automated tests pass.
 - Fixed shared report page rendering for Next.js Cache Components.
 - Confirmed production build completes successfully.
+### Day 5 — Backend Validation and API Protection
+
+- Improved the report-saving API with actual request-body size validation.
+- Added limits of 20 workloads and 20 report entries per request.
+- Kept Zod schema validation for incoming report data.
+- Improved the email API with a 10 KB request-body limit.
+- Restricted email report links to the configured TokenTuner app origin and report path.
+- Added rate limiting to email sending using the existing rate-limit utility.
+- Verified the automated test suite: 19 tests passed.
+- Verified the Next.js production build successfully.
+
+**Remaining production work:** Replace the in-memory rate limiter with a distributed solution, validate saved report ownership and existence before sending emails, and add stronger abuse protection.

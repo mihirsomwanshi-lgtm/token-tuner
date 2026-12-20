@@ -6,8 +6,14 @@ import { supabaseAdmin } from "@/lib/supabase-admin";
 import { rateLimit } from "@/lib/rate-limit";
 
 const reportSchema = z.object({
-  workload: z.array(z.record(z.string(), z.unknown())),
-  report: z.array(z.record(z.string(), z.unknown())),
+  workload: z
+    .array(z.record(z.string(), z.unknown()))
+    .min(1)
+    .max(20),
+  report: z
+    .array(z.record(z.string(), z.unknown()))
+    .min(1)
+    .max(20),
   email: z.string().email().optional(),
   companyName: z.string().max(100).optional(),
 });
@@ -21,16 +27,29 @@ if (!rateLimit(ip, 5, 60_000)) {
     { status: 429 }
   );
 }
-    const contentLength = Number(request.headers.get("content-length") || 0);
+   const contentLength = Number(request.headers.get("content-length") || 0);
 
-if (contentLength > 100_000) {
+if (
+  !Number.isFinite(contentLength) ||
+  contentLength < 0 ||
+  contentLength > 100_000
+) {
   return NextResponse.json(
-    { success: false, message: "Request is too large." },
+    { success: false, message: "Invalid or oversized request." },
     { status: 413 }
   );
 }
   try {
-    const body = await request.json();
+    const rawBody = await request.text();
+
+if (new TextEncoder().encode(rawBody).length > 100_000) {
+  return NextResponse.json(
+    { success: false, message: "Request body is too large." },
+    { status: 413 }
+  );
+}
+
+const body = JSON.parse(rawBody);
     const parsed = reportSchema.safeParse(body);
 
     if (!parsed.success) {
