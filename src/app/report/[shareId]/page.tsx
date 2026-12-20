@@ -1,6 +1,7 @@
 
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { notFound } from "next/navigation";
+export const instant = false;
 export async function generateMetadata({
   params,
 }: PageProps) {

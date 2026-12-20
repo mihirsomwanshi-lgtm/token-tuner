@@ -125,22 +125,38 @@ async function sendReportEmail() {
   }
 }
 // Load saved workloads when the page opens
+// Load saved workloads when the page opens
 useEffect(() => {
-  try {
-    const savedWorkloads = localStorage.getItem("token-tuner-workloads");
+  let cancelled = false;
 
-    if (savedWorkloads) {
-      const parsedWorkloads: Workload[] = JSON.parse(savedWorkloads);
+  const loadWorkloads = async () => {
+    try {
+      const savedWorkloads = localStorage.getItem(
+        "token-tuner-workloads"
+      );
 
-      if (Array.isArray(parsedWorkloads)) {
-        setWorkloads(parsedWorkloads);
+      if (savedWorkloads) {
+        const parsedWorkloads: Workload[] =
+          JSON.parse(savedWorkloads);
+
+        if (Array.isArray(parsedWorkloads) && !cancelled) {
+          setWorkloads(parsedWorkloads);
+        }
+      }
+    } catch (error) {
+      console.error("Could not load saved workloads:", error);
+    } finally {
+      if (!cancelled) {
+        setWorkloadsLoaded(true);
       }
     }
-  } catch (error) {
-    console.error("Could not load saved workloads:", error);
-  }
+  };
 
-  setWorkloadsLoaded(true);
+  void loadWorkloads();
+
+  return () => {
+    cancelled = true;
+  };
 }, []);
 
 // Save workloads whenever they change
