@@ -26,12 +26,30 @@ The interviewee uses AI tools but does not know their spending. Their response a
 
 ## Interview 2
 
-**Status:** Not yet conducted.
+**Status:** Genuine conversation conducted.
 
-To be completed after speaking with a real potential user.
+**Question 1: Do you currently use AI tools?**
+
+Response: "Yes, he uses Claude."
+
+**Question 2: Do you pay for AI tools? Approximately how much do you spend per month?**
+
+Response: "₹500 per month."
+
+**Question 3: Would a tool that estimates your AI costs and suggests cheaper models be useful?**
+
+Response: "Yes, it is useful."
+
+**Question 4: Why would this tool be useful?**
+
+Response: "Save money."
+
+**Key learning:**
+
+The interviewee uses Claude and spends approximately ₹500 per month on AI tools. They are interested in a tool that estimates AI costs and suggests cheaper alternatives because they want to save money. This supports exploring cost transparency and model comparison as useful features.
 
 ## Interview 3
 
 **Status:** Not yet conducted.
 
-To be completed after speaking with a real potential user.
+To be completed after speaking with a real potential user. No responses have been invented.
