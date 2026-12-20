@@ -15,7 +15,7 @@ export async function generateMetadata({
       title: "TokenTuner Cost Optimization Report",
       description:
         "Explore LLM costs and discover potential savings.",
-      url: `https://YOUR-DOMAIN.com/report/${shareId}`,
+     url: `${process.env.NEXT_PUBLIC_APP_URL}/report/${shareId}`,
       siteName: "TokenTuner",
       type: "article",
     },

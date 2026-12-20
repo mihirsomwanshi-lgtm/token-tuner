@@ -42,7 +42,17 @@
 - Built the shared report page.
 - Added page metadata for social sharing.
 - Added email delivery through Resend.
+### Day 4 — Shareable Reports and Social Previews
 
+- Replaced the hardcoded public report URL with the `NEXT_PUBLIC_APP_URL` environment variable.
+- Added Open Graph metadata for shared report links.
+- Added Twitter card metadata.
+- Created a dynamic Open Graph image using Next.js `ImageResponse`.
+- Adjusted the image route to work with Next.js Cache Components by removing the incompatible Edge runtime declaration.
+- Verified the production build successfully.
+- Ran the automated test suite: all 19 tests passed.
+
+**Status:** Day 4 sharing and social-preview implementation completed. Deployment and live social-preview verification remain pending.
 **Outcome:** Report saving, sharing and email delivery tested successfully.
 
 
