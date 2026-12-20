@@ -2,12 +2,13 @@
   "name": "token-tuner",
   "version": "0.1.0",
   "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
-  },
+"scripts": {
+  "dev": "next dev",
+  "build": "next build",
+  "start": "next start",
+  "lint": "eslint",
+  "type-check": "tsc --noEmit"
+},
   "dependencies": {
     "@supabase/supabase-js": "^2.120.1",
     "lucide-react": "^1.94.0",
