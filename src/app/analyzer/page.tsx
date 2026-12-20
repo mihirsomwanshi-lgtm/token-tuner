@@ -80,9 +80,12 @@ async function saveReport() {
       throw new Error(data.message || "Could not save report.");
     }
 
-    setShareLink(
-      `${window.location.origin}/report/${data.shareId}`
-    );
+    const appUrl =
+  process.env.NEXT_PUBLIC_APP_URL || window.location.origin;
+
+setShareLink(
+  `${appUrl}/report/${data.shareId}`
+);
   } catch (error) {
     alert(error instanceof Error ? error.message : "Something went wrong.");
   } finally {
