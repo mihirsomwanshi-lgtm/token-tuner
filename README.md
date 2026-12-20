@@ -137,3 +137,31 @@ For more information, see the [Next.js deployment documentation](https://nextjs.
 TokenTuner provides estimates based on its configured model pricing and optimization assumptions. Actual costs may differ depending on provider pricing, usage patterns, caching eligibility, batch availability, and model performance.
 
 Model recommendations should be evaluated against workload quality requirements before being used in production.
+
+## Live Demo
+
+Try TokenTuner: https://token-tuner-uvjs.vercel.app/
+
+## Key Technical Decisions
+
+1. **Next.js App Router:** Chosen to keep frontend pages and backend API routes in one application.
+2. **Supabase:** Used for storing reports and enabling shareable public report links without building a custom database backend.
+3. **Deterministic cost calculations:** Cost estimates use application code rather than an LLM to keep calculations consistent and testable.
+4. **Optional AI intake:** Manual workload entry remains available when the OpenAI API is unavailable or has insufficient credits.
+5. **Local storage:** Used to preserve workload inputs in the browser, reducing the need for users to re-enter information.
+
+## Demo Video
+
+Watch the TokenTuner walkthrough: https://youtu.be/AIFOYg9BxVg
+
+
+## Screenshots
+
+### Homepage
+![TokenTuner Homepage](screenshots/homepage.png)
+
+### Workload Analyzer
+![TokenTuner Analyzer](screenshots/analyzer.png)
+
+### Optimization Results
+![TokenTuner Results](screenshots/results.png)
