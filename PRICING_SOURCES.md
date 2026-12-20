@@ -8,7 +8,12 @@ TokenTuner's cost calculations are deterministic. AI is not used to calculate pr
 
 ## Official Provider Pricing References
 
-| Provider | Official pricing reference |
+| Provider | Official pricing reference 
+## Model Pricing Verification
+
+| Model | Input (per million tokens) | Output (per million tokens) | Last checked |
+|---|---:|---:|---|
+| Claude Haiku 4.5 | $0.50 | $2.50 | 2026-12-20 ||
 |---|---|
 | OpenAI | https://developers.openai.com/api/docs/pricing |
 | Anthropic | https://www.anthropic.com/pricing |
