@@ -58,3 +58,36 @@ Model prices are used for cost calculations, but the models have not yet been in
 - Show users why a model was recommended.
 - Clearly label recommendations where evidence is incomplete.
 - Allow users to review and change recommendations.
+
+
+## Current Model Catalogue and Evidence Status
+
+The following models are included in TokenTuner's current pricing catalogue.
+
+| Model | Provider | Proposed tier | Evidence status |
+|---|---|---|---|
+| GPT-5.4 mini | OpenAI | Unassigned | Task-specific comparison required |
+| Claude Sonnet 5 | Anthropic | Unassigned | Official system card contains benchmark evaluations |
+| Claude Haiku 4.5 | Anthropic | Unassigned | Public benchmark results available; workload testing required |
+| DeepSeek V4.1 Flash | DeepSeek | Unassigned | Public benchmark comparisons available; workload testing required |
+| DeepSeek V4 Pro | DeepSeek | Unassigned | Independent workload validation required |
+
+### Public benchmark references
+
+- Claude Sonnet 5: [Official Anthropic System Card](https://assets.claude.com/d9bb04416ffe1352af84721476c1fa9994c07fde.pdf)
+- Claude Haiku 4.5: [Benchmark Almanac](https://www.benchmarkalmanac.com/models/claude-haiku-4-5/)
+- DeepSeek V4.1 Flash: [Public benchmark research](https://arxiv.org/) and [DeepSeek documentation](https://api-docs.deepseek.com/)
+
+### Limitations
+
+- Benchmark scores from different evaluations are not directly interchangeable.
+- Provider-reported scores may use different evaluation settings.
+- Third-party benchmarks may use different model versions or configurations.
+- No independent TokenTuner workload evaluation has been completed.
+- Therefore, all five models remain unassigned to a quality tier until sufficient task-specific evidence is collected.
+
+### Current application behavior
+
+TokenTuner currently compares models using listed API prices and the user's quality selection. It does not yet enforce benchmark-verified model tiers.
+
+Cheaper model suggestions must be treated as cost comparisons, not guaranteed quality-equivalent replacements.

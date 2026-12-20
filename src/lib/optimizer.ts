@@ -14,6 +14,13 @@ export type OptimizationInput = {
   quality: string;
 };
 
+export type ModelAlternative = {
+  model: string;
+  provider: string;
+  monthlyCost: number;
+  monthlySavings: number;
+};
+
 export type OptimizationResult = {
   currentModel: string;
   currentMonthlyCost: number;
@@ -25,6 +32,7 @@ export type OptimizationResult = {
   monthlySavings: number;
   annualSavings: number;
   message: string;
+  topAlternatives: ModelAlternative[];
 };
 
 export function optimizeWorkload(
@@ -59,8 +67,34 @@ export function optimizeWorkload(
     pricing: currentModel,
   });
 
+  const topAlternatives: ModelAlternative[] =
+  input.quality === "Must stay frontier"
+    ? []
+    : MODEL_PRICING
+        .filter((model) => model.id !== currentModel.id)
+        .map((model) => {
+          const monthlyCost = calculateMonthlyCost({
+            ...common,
+            pricing: model,
+          });
+
+          return {
+            model: model.model,
+            provider: model.provider,
+            monthlyCost: Number(monthlyCost.toFixed(2)),
+            monthlySavings: Number(
+              Math.max(0, currentMonthlyCost - monthlyCost).toFixed(2)
+            ),
+          };
+        })
+        .filter((model) => model.monthlySavings > 0)
+        .sort((a, b) => a.monthlyCost - b.monthlyCost)
+        .slice(0, 3);
+
+
   // Keep the current model when frontier quality is required.
   let recommendedModel = currentModel;
+  // Model prices alone do not establish task-specific quality equivalence.
   let message =
     "Your current model is retained because frontier quality is required.";
 
@@ -92,7 +126,8 @@ export function optimizeWorkload(
       });
 
       message =
-        "Cheaper listed-price model selected. Quality equivalence has not been verified.";
+       message =
+  "A cheaper model is available based on listed prices, but its quality suitability has not been verified. Review before switching.";
     } else {
       message =
         "Your current model is already the cheapest listed option.";
@@ -131,6 +166,9 @@ export function optimizeWorkload(
     currentMonthlyCost - optimizedMonthlyCost
   );
 
+  // Identify top model alternatives based on cost savings
+ 
+
   return {
     currentModel: currentModel.model,
     currentMonthlyCost: Number(currentMonthlyCost.toFixed(2)),
@@ -144,5 +182,6 @@ export function optimizeWorkload(
     message:
       message +
       " Caching and batch estimates use prototype discount assumptions.",
+    topAlternatives,
   };
 }

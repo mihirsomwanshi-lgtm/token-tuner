@@ -2,46 +2,48 @@
 
 ## 1. Automated Test Framework
 
-- Framework: Vitest
+- Framework: Vitest 2.1.9
 - Language: TypeScript
 - Test location: `src/lib/`
+- Total test files: 4
+- Total automated tests: 19
 
 ## 2. Cost Engine Tests
 
-The following tests are implemented:
+Four automated tests cover:
+- Correct calculation of input and output token costs.
+- Zero monthly requests producing zero cost.
+- Rejection of negative request volume.
+- Rejection of invalid negative pricing.
 
-| Test | Expected result |
-|---|---|
-| Calculate input and output token costs | Correct monthly cost |
-| Zero monthly requests | Zero cost |
-| Reject negative request volume | Error |
-| Reject negative pricing | Error |
-| Reject invalid numeric inputs | Error |
+## 3. Optimization Lever Tests
 
-## 3. Optimization Tests
-
-| Test | Expected result |
-|---|---|
-| Calculate baseline cost | Correct baseline |
-| Calculate caching savings | Correct savings |
-| Combine caching and batch savings | No double-counting under the prototype's disjoint-traffic assumption |
-| Reject invalid optimization percentages | Error |
-| Reject negative optimization inputs | Error |
+Five automated tests cover:
+- Calculation of caching savings.
+- Calculation of batch-processing savings.
+- Combined caching and batch savings without double-counting under the prototype's disjoint-traffic assumption.
+- Rejection of invalid optimization percentages.
+- Rejection of invalid optimization inputs.
 
 ## 4. Optimizer Tests
 
-Four additional automated tests cover:
-- Model recommendation behavior.
-- Monthly savings calculation.
-- Annual savings calculation.
-- Invalid optimization inputs.
+Six automated tests cover:
+- Comparison of current and alternative model costs.
+- Rejection of percentages above 100.
+- Rejection of unknown model IDs.
+- Prevention of recommendations for more expensive models.
+- Limiting cheaper model alternatives to a maximum of three.
+- Returning no alternatives when frontier quality is required.
 
 ## 5. AI Intake Validation Tests
 
-These cases must be automated and verified before the AI intake is considered fully tested:
+Four automated tests cover:
+- Acceptance of valid structured workload data.
+- Rejection of unsupported providers.
+- Rejection of negative monthly request values.
+- Rejection of missing model information.
 
-1. Valid structured workload JSON passes Zod validation.
-2. Invalid provider, missing required fields, or invalid numeric values are rejected.
+These tests validate the Zod intake schema. They do not establish that live AI extraction works without API credits.
 
 ## 6. API and Integration Checks
 
@@ -52,15 +54,26 @@ Manual checks performed:
 - AI intake endpoint returned a manual-entry fallback when API credits were exhausted.
 - Production build completed successfully.
 
-## 7. Test Results
+These are manual checks, not part of the 19 automated Vitest tests.
 
-## Latest automated test results
+## 7. Latest Test Results
 
 Command: `npx vitest run`
 
 - Test files: 4 passed
-- Tests: 17 passed
+- Tests: 19 passed
 - Failed: 0
-- Duration: 605 ms
 
-All 17 automated tests passed on December 20, 2026.
+Latest verified run: December 20, 2026.
+
+## 8. Production Build Verification
+
+Command: `npm run build`
+
+Result: Successful.
+
+- Next.js compilation completed.
+- TypeScript checks completed.
+- Static page generation completed.
+- Production build finalized successfully.
+

@@ -565,7 +565,51 @@ quality: workload.quality,
         <span>Batch processing savings</span>
         <span>${result.optimization.batchSavings.toFixed(2)}</span>
       </div>
+      
     </div>
+    {result.optimization.topAlternatives.length > 0 && (
+  <div className="mt-5 border-t border-slate-700 pt-4">
+    <h3 className="text-sm font-semibold text-white">
+      Top 3 cheaper model alternatives
+    </h3>
+
+    <div className="mt-3 space-y-3">
+      {result.optimization.topAlternatives.map((alternative) => (
+        <div
+          key={`${alternative.provider}-${alternative.model}`}
+          className="rounded-lg border border-slate-700 p-3"
+        >
+          <div className="flex justify-between gap-3 text-sm">
+            <span className="font-medium text-white">
+              {alternative.model}
+            </span>
+            <span className="text-slate-400">
+              {alternative.provider}
+            </span>
+          </div>
+
+          <div className="mt-2 flex justify-between text-sm">
+            <span className="text-slate-400">Monthly cost</span>
+            <span className="text-white">
+              ${alternative.monthlyCost.toFixed(2)}
+            </span>
+          </div>
+
+          <div className="flex justify-between text-sm">
+            <span className="text-slate-400">Monthly savings</span>
+            <span className="text-green-400">
+              ${alternative.monthlySavings.toFixed(2)}
+            </span>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <p className="mt-2 text-xs text-slate-500">
+      Estimates use listed model prices. Quality equivalence is not verified.
+    </p>
+  </div>
+)}
 
     <div className="mt-4 border-t border-slate-700 pt-4">
       <p className="text-sm text-slate-400">

@@ -18,16 +18,23 @@
 
 **Outcome:** AI intake implementation completed. Live extraction testing is limited by unavailable API credits. Manual entry remains available.
 
-## Day 3 — Cost Engine and Optimization
+## Day 3 — Cost Engine and Model Optimization
+
 **Work completed:**
-- Implemented deterministic monthly cost calculations.
-- Created the model pricing catalogue.
-- Added caching and batch optimization calculations.
-- Implemented model optimization recommendations.
-- Added automated cost engine tests.
+- Implemented deterministic monthly token-cost calculations.
+- Added model pricing data for supported providers and models.
+- Implemented prompt caching and batch-processing savings estimates.
+- Added model recommendation logic based on listed prices and quality requirements.
+- Added a comparison of up to three cheaper model alternatives.
+- Added a restriction preventing alternative suggestions when frontier quality is required.
+- Added automated tests for model alternatives and frontier-quality behavior.
 
-**Outcome:** Core calculation and optimization functionality implemented.
+**Testing and verification:**
+- All 19 automated tests passed.
+- TypeScript checks passed.
+- Production build completed successfully.
 
+**Outcome:** Core cost calculation and model optimization features implemented and verified. Provider-specific discount assumptions and model quality equivalence still require further validation.
 ## Day 4 — Reports and Sharing
 **Work completed:**
 - Added report saving through Supabase.

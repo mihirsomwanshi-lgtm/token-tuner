@@ -35,10 +35,10 @@ export const MODEL_PRICING: ModelPrice[] = [
     id: "anthropic-haiku-4.5",
     provider: "Anthropic",
     model: "Claude Haiku 4.5",
-    inputPerMillionUsd: 0.5,
-    outputPerMillionUsd: 2.5,
+    inputPerMillionUsd: 1.0,
+    outputPerMillionUsd: 5.0,
     source: "https://assets.claude.com/5633dc848caa431115468f31c7085d695bbfb9cc.pdf",
-    pricingNote: "Global standard API pricing.",
+    pricingNote: "Standard global API pricing; batch pricing is lower.",
     checkedAt: "2026-12-20",
   },
   {

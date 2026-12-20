@@ -72,6 +72,44 @@ describe("optimizeWorkload", () => {
     expect(result.optimizedMonthlyCost).toBe(
       result.currentMonthlyCost
     );
-    expect(result.monthlySavings).toBe(0);
+        expect(result.monthlySavings).toBe(0);
+  });
+
+  it("returns no more than three cheaper alternatives", () => {
+    const result = optimizeWorkload({
+      monthlyRequests: 10000,
+      averageInputTokens: 1000,
+      averageOutputTokens: 500,
+      currentModelId: "anthropic-sonnet-5",
+      cacheShare: 0,
+      batchShare: 0,
+      task: "Chat",
+      quality: "Good enough",
+    });
+
+    expect(result.topAlternatives.length).toBeLessThanOrEqual(3);
+
+    result.topAlternatives.forEach((alternative) => {
+      expect(alternative.monthlySavings).toBeGreaterThan(0);
+      expect(alternative.monthlyCost).toBeLessThan(
+        result.currentMonthlyCost
+      );
+    });
+  });
+
+  it("returns no alternatives when frontier quality is required", () => {
+    const result = optimizeWorkload({
+      monthlyRequests: 10000,
+      averageInputTokens: 1000,
+      averageOutputTokens: 500,
+      currentModelId: "anthropic-sonnet-5",
+      cacheShare: 0,
+      batchShare: 0,
+      task: "Chat",
+      quality: "Must stay frontier",
+    });
+
+    expect(result.topAlternatives).toEqual([]);
+    expect(result.recommendedModel).toBe("Claude Sonnet 5");
   });
 });
