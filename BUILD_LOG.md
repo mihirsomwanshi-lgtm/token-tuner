@@ -1,85 +1,97 @@
-# TokenTuner — Build Log
+## Day 1 — 2026-12-18
 
-## Day 1 — Project Setup and Interface
-**Work completed:**
+**Hours worked:** Approximately 5–6 hours
+
+**Shipped today:**
 - Created the Next.js project using TypeScript and Tailwind CSS.
-- Set up the project structure and dependencies.
-- Built the TokenTuner landing page.
-- Created the initial workload analyzer interface.
+- Set up the project folder structure and dependencies.
+- Built the initial landing page.
+- Started the workload analyzer interface.
 
-**Outcome:** Application setup and initial UI completed.
+**Learned:**
+- Learned how the Next.js project is structured.
+- Practiced setting up a TypeScript and Tailwind CSS application.
 
-## Day 2 — Workload Intake
-**Work completed:**
-- Created the workload validation schema using Zod.
-- Added an AI intake API endpoint using OpenAI.
-- Added structured JSON extraction and validation.
-- Documented the AI prompts in PROMPTS.md.
+**Stuck on:**
+- No major blocker recorded.
 
-**Outcome:** AI intake implementation completed. Live extraction testing is limited by unavailable API credits. Manual entry remains available.
+**Tomorrow:**
+- Build the workload input and validation flow.
+- Start implementing AI-powered workload intake.
 
-## Day 3 — Cost Engine and Model Optimization
+## Day 2 — 2026-12-19
 
-**Work completed:**
-- Implemented deterministic monthly token-cost calculations.
-- Added model pricing data for supported providers and models.
-- Implemented prompt caching and batch-processing savings estimates.
-- Added model recommendation logic based on listed prices and quality requirements.
-- Added a comparison of up to three cheaper model alternatives.
-- Added a restriction preventing alternative suggestions when frontier quality is required.
-- Added automated tests for model alternatives and frontier-quality behavior.
+**Hours worked:** Approximately 5–6 hours
 
-**Testing and verification:**
-- All 19 automated tests passed.
-- TypeScript checks passed.
-- Production build completed successfully.
+**Shipped today:**
+- Built the workload input form.
+- Added Zod schema validation for workload data.
+- Created the OpenAI-powered intake API endpoint.
+- Implemented structured JSON extraction and validation.
+- Documented the AI prompts in `PROMPTS.md`.
 
-**Outcome:** Core cost calculation and model optimization features implemented and verified. Provider-specific discount assumptions and model quality equivalence still require further validation.
-## Day 4 — Reports and Sharing
-**Work completed:**
-- Added report saving through Supabase.
-- Created public report URLs.
-- Built the shared report page.
-- Added page metadata for social sharing.
-- Added email delivery through Resend.
-### Day 4 — Shareable Reports and Social Previews
+**Learned:**
+- Learned how to validate structured data using Zod.
+- Practiced designing prompts for structured LLM output.
+- Learned how to handle API responses safely.
 
-- Replaced the hardcoded public report URL with the `NEXT_PUBLIC_APP_URL` environment variable.
-- Added Open Graph metadata for shared report links.
-- Added Twitter card metadata.
-- Created a dynamic Open Graph image using Next.js `ImageResponse`.
-- Adjusted the image route to work with Next.js Cache Components by removing the incompatible Edge runtime declaration.
-- Verified the production build successfully.
-- Ran the automated test suite: all 19 tests passed.
+**Stuck on:**
+- Live AI intake testing was limited by unavailable OpenAI API credits.
+- Manual workload entry remained available as a fallback.
 
-**Status:** Day 4 sharing and social-preview implementation completed. Deployment and live social-preview verification remain pending.
-**Outcome:** Report saving, sharing and email delivery tested successfully.
+**Tomorrow:**
+- Implement deterministic cost calculations.
+- Add model pricing and optimization recommendations.
+- Test the cost engine.
 
+## Day 3 — 2026-12-20
 
-## Day 5 — Validation and Security
-**Work completed:**
-- Added API request validation.
-- Added basic rate limiting.
-- Configured environment variables.
-- Restricted anonymous access to the reports table.
-- Added manual fallback handling for unavailable AI credits.
-- Removed temporary database testing endpoints.
+**Hours worked:** Approximately 5–6 hours
 
-**Outcome
+**Shipped today:**
+- Implemented deterministic monthly cost calculations.
+- Added model pricing data.
+- Implemented caching and batch-processing savings calculations.
+- Built model optimization and recommendation logic.
+- Added comparisons between cheaper model alternatives.
+- Wrote automated tests for the cost engine and optimization logic.
 
-- Added automated AI intake schema validation tests.
-- Verified all 17 automated tests pass.
-- Fixed shared report page rendering for Next.js Cache Components.
-- Confirmed production build completes successfully.
-### Day 5 — Backend Validation and API Protection
+**Learned:**
+- Learned how token usage and per-million-token pricing affect monthly costs.
+- Understood how caching and batch discounts can reduce AI expenses.
+- Learned why cost calculations should be deterministic rather than delegated to an LLM.
 
-- Improved the report-saving API with actual request-body size validation.
-- Added limits of 20 workloads and 20 report entries per request.
-- Kept Zod schema validation for incoming report data.
-- Improved the email API with a 10 KB request-body limit.
-- Restricted email report links to the configured TokenTuner app origin and report path.
-- Added rate limiting to email sending using the existing rate-limit utility.
-- Verified the automated test suite: 19 tests passed.
-- Verified the Next.js production build successfully.
+**Stuck on:**
+- Model quality equivalence and optimization assumptions still needed further validation.
 
-**Remaining production work:** Replace the in-memory rate limiter with a distributed solution, validate saved report ownership and existence before sending emails, and add stronger abuse protection.
+**Tomorrow:**
+- Implement report saving and sharing.
+- Add public report pages.
+- Integrate email delivery and report previews.
+
+## Day 4 — 2026-12-21
+
+**Hours worked:** Approximately 5–6 hours
+
+**Shipped today:**
+- Integrated Supabase to save generated reports.
+- Created unique public report URLs.
+- Built the public report viewing page.
+- Added social sharing metadata and a dynamic preview image.
+- Integrated transactional email delivery using Resend.
+- Added API request validation and basic rate limiting.
+
+**Learned:**
+- Learned how to store and retrieve reports using Supabase.
+- Understood how public sharing links work.
+- Learned how to integrate a transactional email service.
+- Improved understanding of API validation and basic security controls.
+
+**Stuck on:**
+- The current in-memory rate limiter needs a more reliable distributed solution for production.
+- Email delivery is limited by the current Resend sender verification setup.
+
+**Tomorrow:**
+- Review and improve project documentation.
+- Verify deployment and automated CI checks.
+- Test the complete application workflow and address remaining issues.
