@@ -6,8 +6,7 @@
 - Language: TypeScript
 - Test location: `src/lib/`
 - Total test files: 4
-- Total automated tests: 19
-
+- Total automated tests: 20
 ## 2. Cost Engine Tests
 
 Five automated tests cover:
