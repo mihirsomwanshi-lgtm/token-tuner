@@ -16,8 +16,13 @@ Users can enter workload details, compare model pricing, estimate savings from p
 - Send report links by email using Resend.
 - Validate structured workload information using Zod.
 - Preserve workload form data locally in the browser.
+- Optimize prompts using the rule-based Prompt Optimizer.
+- Enforce a persistent $5 USD daily budget for AI workload extraction using Supabase.
+- Fall back to manual workload entry when AI credits are unavailable or the daily budget is exhausted.
 
-AI-powered workload intake is optional. Manual workload entry remains available when the AI service is unavailable or has no API credits.
+AI-powered workload intake is optional and requires a valid OpenAI API key and available API credits. The application implements a persistent $5 USD daily budget using Supabase database reservations and usage settlement. Manual workload entry remains available when AI services are unavailable or the budget is exhausted.
+
+The AI intake implementation has not yet been verified through a successful live OpenAI request. The Prompt Optimizer currently uses deterministic text-cleaning rules rather than AI-powered semantic optimization.
 
 ## Technology Stack
 
@@ -74,6 +79,10 @@ The Supabase secret key must only be used on the server. Never expose secret key
 OpenAI API access is optional for manual workload analysis. AI intake requires a valid API key and available API credits.
 
 ## Run Locally
+
+The Prompt Optimizer is available at:
+
+http://localhost:3000/optimizer
 
 Start the development server:
 
