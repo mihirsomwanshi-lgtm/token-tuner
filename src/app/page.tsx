@@ -38,12 +38,21 @@ export default function Home() {
           <span className="text-teal-400">Token</span>Tuner
         </Link>
 
-        <Link
-          href="/analyzer"
-          className="rounded-lg bg-teal-400 px-5 py-2.5 font-semibold text-slate-950 transition hover:bg-teal-300"
-        >
-          Open analyzer
-        </Link>
+     <div className="flex items-center gap-3">
+  <Link
+    href="/optimizer"
+    className="rounded-lg border border-teal-400 px-5 py-2.5 font-semibold text-teal-300 transition hover:bg-teal-400/10"
+  >
+    Prompt Optimizer
+  </Link>
+
+  <Link
+    href="/analyzer"
+    className="rounded-lg bg-teal-400 px-5 py-2.5 font-semibold text-slate-950 transition hover:bg-teal-300"
+  >
+    Open analyzer
+  </Link>
+</div>
       </nav>
 
       <section className="mx-auto max-w-7xl px-6 pb-24 pt-20 text-center">
