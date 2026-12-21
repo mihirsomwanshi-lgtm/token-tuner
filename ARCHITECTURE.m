@@ -104,23 +104,36 @@ The optimization calculations are deterministic and separate from AI extraction.
 The current caching and batch savings are estimates based on configured assumptions. They should not be interpreted as guaranteed provider discounts.
 
 Model recommendations are price-based prototype suggestions. The application does not yet independently verify quality equivalence across models and workloads.
-
 ## 8. LLM Cost and Latency Controls
 
 AI is used only for optional workload extraction. It is not used for token-cost calculations or optimization arithmetic.
 
 This design reduces unnecessary LLM calls and keeps manual analysis available without AI.
 
-The intake endpoint uses a configured OpenAI model and validates structured output using application schemas. If extraction fails, users can enter workload information manually.
+The intake endpoint uses OpenAI's `gpt-4o-mini` model and validates structured output using application schemas. If extraction fails or AI credits are unavailable, users can enter workload information manually.
 
-**Current limitations:**
+### Daily LLM Budget Protection
 
-- There is no enforced hard $5/day LLM spending cap.
-- The intake endpoint does not yet have dedicated persistent rate limiting.
-- OpenAI account-level usage and billing limits are not a substitute for an application-enforced daily budget.
+The application implements a persistent daily LLM spending budget using Supabase PostgreSQL.
+
+- The configured daily spending limit is **$5 USD**.
+- Before calling OpenAI, the API reserves up to $0.01 for the request.
+- The `reserve_llm_budget` database function atomically checks available budget and records reservations.
+- After the AI request, the API calculates estimated actual cost using returned token usage and configured model pricing.
+- The `settle_llm_budget` function converts reservations into recorded spending and prevents duplicate settlement.
+- Budget functions are executable by the `postgres` and `service_role` database roles, not ordinary anonymous or authenticated roles.
+- When the budget is exhausted or reservation fails, the API falls back to manual workload entry.
+
+The reservation and settlement functions, database constraints, and permissions have been inspected. However, a successful live AI request has not yet been used to verify the complete budget lifecycle.
+
+### Current Limitations
+
+- Reservations can remain pending after certain failures and require a recovery or reconciliation mechanism.
+- Dedicated persistent rate limiting for AI intake has not yet been verified.
+- OpenAI account-level usage and billing limits remain separate from the application's daily budget.
 - Request latency depends on the external AI provider.
 
-Before production use, the intake endpoint should implement a persistent daily spending budget, request throttling, input limits, timeouts, and usage monitoring. Requests should be rejected or switched to manual entry when the budget is exhausted.
+The application should be monitored for pending reservations, budget settlement failures, and unexpected usage. Additional abuse protection and operational monitoring are required before production hardening.
 
 ## 9. Database and Report Sharing
 
@@ -134,23 +147,34 @@ Server-side Supabase credentials are used for privileged database operations and
 
 Public report access should expose only the information required for sharing.
 
+
 ## 10. Security and Reliability
 
 The application uses Zod schemas to validate structured workload information.
 
 Environment variables hold external service credentials. Secret credentials must remain server-side and must not be committed to the Git repository.
 
-The prototype includes basic rate limiting and request-size checks on selected API routes.
+### Implemented Protections
 
-**Known security limitations:**
+- The AI intake endpoint uses a persistent Supabase-backed daily spending budget with a configured $5 USD limit.
+- Budget reservations are created atomically before OpenAI requests.
+- Actual AI usage costs are recorded through a database settlement function.
+- Budget functions are restricted to the `postgres` and `service_role` database roles.
+- The prompt optimizer rejects prompts exceeding 10,000 characters.
+- The prompt optimizer accepts only POST and OPTIONS requests.
+- The prompt optimizer uses an in-memory IP-based rate limiter.
+- Selected API routes validate request data and enforce request-size limits.
+
+### Known Security Limitations
 
 - Rate limiting currently uses in-memory state, which is not shared across server instances and can reset after restarts.
 - IP-based limiting needs a trusted proxy configuration; client-supplied forwarding headers should not be trusted without verification.
-- The intake endpoint needs dedicated abuse protection and a hard spending budget.
+- AI budget reservations can remain pending after certain failures. A recovery and reconciliation mechanism is still needed.
+- AI budget protection has not yet been verified through a successful live OpenAI request.
 - Request-body limits should be enforced while reading the body, not only by relying on the Content-Length header.
 - Public report access and submitted report data need further security review before handling sensitive business information.
 
-These limitations should be addressed before treating the application as production-hardened.
+These protections reduce common risks but do not establish that the application is fully production-hardened.
 
 ## 11. Testing and Continuous Integration
 
@@ -179,14 +203,18 @@ At 10,000 reports per day, the average request volume is approximately 0.12 repo
 
 These are proposed scaling improvements, not capabilities already verified in the current deployment.
 
+
 ## 13. Future Improvements
 
-- Enforced daily LLM spending cap and persistent intake rate limiting.
-- Stronger API abuse protection.
-- Task-specific model-quality evaluations.
-- Persistent distributed rate limiting.
-- Asynchronous email delivery.
-- Improved mobile performance and accessibility.
-- Load testing and production monitoring.
+- Add automatic recovery and reconciliation for pending LLM budget reservations.
+- Perform a successful live AI request test to verify the complete budget reservation and settlement lifecycle.
+- Implement persistent distributed rate limiting across application instances.
+- Strengthen API abuse protection and trusted proxy handling.
+- Add stronger request-body limits and timeout controls.
+- Introduce task-specific model-quality evaluations.
+- Implement asynchronous email delivery.
+- Improve mobile performance and accessibility.
+- Add production monitoring for API errors, latency, database operations, and LLM spending.
+- Perform load testing before claiming support for 10,000 reports per day.
 
 The architecture keeps cost calculations independent of external AI services so manual analysis remains available even when AI intake is unavailable.
