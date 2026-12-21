@@ -54,7 +54,7 @@ Manual checks performed:
 - AI intake endpoint returned a manual-entry fallback when API credits were exhausted.
 - Production build completed successfully.
 
-These are manual checks, not part of the 19 automated Vitest tests.
+These are manual checks, not part of the 20 automated Vitest tests.
 
 ## 7. Latest Test Results
 
