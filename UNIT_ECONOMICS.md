@@ -4,81 +4,77 @@
 
 TokenTuner is initially designed as a free, self-service LLM cost optimization tool.
 
-The product helps developers and businesses estimate their monthly LLM spending and identify potential savings through model selection, prompt caching, and batch processing.
+The product helps developers and businesses estimate monthly LLM spending and identify potential savings through model selection, prompt caching, and batch processing.
 
 A future business model could combine a free tier with paid plans for teams requiring advanced reporting and collaboration.
+
+All prices and financial projections below are hypothetical planning assumptions, not actual revenue or validated customer demand.
 
 ## 2. Revenue Opportunities
 
 Potential future revenue streams include:
 
-- **Free tier:** Basic workload entry, cost estimates, and shareable reports.
-- **Pro tier:** Multiple saved projects, advanced comparisons, and historical reports.
-- **Team tier:** Shared workspaces, team reporting, and collaboration.
-- **Enterprise tier:** Custom reporting and additional organizational features.
+- **Free:** Basic workload entry, cost estimates, and shareable reports.
+- **Pro ($10/month):** Multiple saved projects, advanced comparisons, and historical reports.
+- **Team ($30/month):** Shared workspaces, team reporting, and collaboration.
+- **Enterprise:** Custom reporting and organizational features, with individually negotiated pricing.
 
-These are proposed plans, not currently implemented subscriptions.
+These plans are proposals. Paid subscriptions are not currently implemented.
 
-## 3. Operating Costs
+## 3. Customer Acquisition Channels and CAC
 
-The main operating cost categories are:
+Initial acquisition channels would include developer communities, technical articles, social media, and direct outreach to indie developers and early-stage startups.
 
-| Cost category | Current approach |
-|---|---|
-| Web hosting | Start with a free hosting tier |
-| Database | Supabase free tier |
-| Email delivery | Resend, subject to its free-tier limits |
-| AI extraction | Optional; currently unavailable without API credits |
-| Domain | Optional domain purchase |
-| Monitoring | Free-tier tools where possible |
+Organic communities and educational content are attractive because they can generate relevant visitors without large advertising budgets. Direct outreach can also provide useful feedback.
 
-Actual operating costs depend on usage, provider limits, and future hosting choices.
+For planning purposes, assume:
+- Monthly acquisition spending: $500.
+- New paying customers attributed to that spending: 20.
+- Illustrative CAC: $500 / 20 = $25 per paying customer.
 
-## 4. AI Usage Economics
+This $25 CAC is a target assumption, not a measured result. Founder time and unpaid marketing effort are not included, so the true economic acquisition cost could be higher.
 
-AI extraction is a convenience feature rather than a requirement for the core product.
+## 4. Conversion Assumptions
 
-The cost calculator uses deterministic TypeScript calculations and does not need an LLM API call.
+An illustrative funnel for 1,000 qualified website visitors:
 
-Manual workload entry remains available when AI extraction is unavailable. This helps keep the main product usable without creating an AI inference expense for every calculation.
+| Funnel stage | Assumed conversion | Users |
+|---|---:|---:|
+| Website visitors | — | 1,000 |
+| Free account or signup interest | 10% | 100 |
+| Complete a useful analysis | 50% of signups | 50 |
+| Become paying customers | 10% of completed analyses | 5 |
 
-Before enabling paid AI extraction at scale, TokenTuner should measure the average cost per successful extraction and enforce a daily spending limit.
+This represents a hypothetical 0.5% visitor-to-paid conversion rate. TokenTuner currently does not require login, so signup interest would need to be measured through an appropriate future signup or upgrade flow.
 
-## 5. Example Revenue Scenario
+These assumptions must be tested with real product usage.
 
-The following is a hypothetical planning example, not actual revenue or customer data.
+## 5. Operating Costs and AI Economics
 
-Assume a future Pro plan costs $10 per month.
+Potential operating costs include hosting, database usage, email delivery, monitoring, payment processing, and optional AI extraction.
 
-If 100 customers subscribe:
+The core calculator uses deterministic TypeScript calculations and does not require an LLM API call. Manual workload entry remains available when AI extraction is unavailable.
 
-Monthly revenue = 100 × $10 = $1,000.
+Before enabling AI extraction at scale, TokenTuner must measure cost per successful extraction and enforce a hard daily spending limit.
 
-If operating expenses are $200 per month, the amount remaining before taxes, payment processing, and other costs is $800.
+## 6. Illustrative Path to $1 Million ARR
 
-This scenario is intended only to illustrate the business model.
+Assume the future Pro plan costs $20 per month.
 
-## 6. Key Metrics
+- Required paying customers: approximately 4,167.
+- Monthly recurring revenue: 4,167 × $20 = $83,340.
+- Annual recurring revenue: $83,340 × 12 = $1,000,080.
 
-TokenTuner should track:
+At the hypothetical $25 CAC, acquiring 4,167 paying customers would require approximately $104,175 in acquisition spending, excluding churn and other costs.
 
-- Monthly recurring revenue (MRR).
-- Number of paying customers.
-- Customer acquisition cost (CAC).
-- Average revenue per user (ARPU).
-- Monthly operating expenses.
-- Gross margin.
-- Customer churn.
-- AI extraction cost per successful request.
+This is a revenue target, not a forecast. Reaching it would require strong retention, a repeatable acquisition channel, and demonstrated willingness to pay.
 
-## 7. Financial Risks
+## 7. Key Metrics and Risks
 
-The largest risks include unexpectedly high AI usage, hosting costs increasing with traffic, email delivery costs, and users losing trust because of inaccurate pricing information.
+TokenTuner should measure MRR, paying customers, CAC by channel, visitor-to-paid conversion, ARPU, churn, gross margin, infrastructure expenses, and AI extraction cost per successful request.
 
-To reduce these risks, TokenTuner should begin with free infrastructure, keep AI extraction optional, validate pricing sources, and monitor usage before introducing paid features.
+Major risks include inaccurate provider pricing, weak willingness to pay, high acquisition costs, unexpectedly high infrastructure usage, and AI spending without adequate controls.
 
 ## 8. Next Steps
 
-Before launching paid subscriptions, validate demand through real customer conversations and product usage.
-
-Measure actual infrastructure and API expenses, test willingness to pay, and introduce paid plans only when customers demonstrate a clear need for additional functionality.
+Validate demand through genuine customer conversations and product usage before implementing paid subscriptions. Measure actual acquisition costs and infrastructure expenses, test willingness to pay, and only introduce paid plans when customers demonstrate a clear need for additional functionality.

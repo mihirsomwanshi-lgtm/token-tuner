@@ -95,3 +95,55 @@
 - Review and improve project documentation.
 - Verify deployment and automated CI checks.
 - Test the complete application workflow and address remaining issues.
+
+## Day 5 — 2026-12-21
+
+**Hours worked:** Included in the approximately 5–6 additional hours recorded across Days 5 and 6.
+
+**Shipped today:**
+- Expanded the model catalogue to 9 models across 7 providers.
+- Updated model optimization tests to avoid brittle model-name assumptions.
+- Verified all 19 automated tests passed.
+- Verified TypeScript type-checking, linting, and production build.
+- Pushed the latest code changes to GitHub.
+
+**Learned:**
+- Learned how to expand a multi-provider model catalogue.
+- Understood why tests should verify expected behavior rather than depend on one hardcoded recommendation.
+- Practiced using automated CI checks to verify code changes.
+
+**Stuck on:**
+- Model quality equivalence still needs independent benchmark validation.
+- The application still needs a hard LLM spending cap and stronger production rate limiting.
+
+**Tomorrow:**
+- Review required project documentation.
+- Verify deployment and the complete application workflow.
+
+## Day 6 — 2026-12-21
+
+**Hours worked:** Included in the approximately 5–6 additional hours recorded across Days 5 and 6.
+
+**Shipped today:**
+- Updated `PRICING_SOURCES.md` with model pricing references and pricing notes.
+- Updated `MODEL_TIERS.md` to document model classifications and evidence limitations.
+- Revised `README.md` with setup instructions, deployment details, screenshots, and project decisions.
+- Revised `ARCHITECTURE.md` with system design, current limitations, and a scaling plan.
+- Verified the three README screenshot files exist.
+- Confirmed the latest GitHub Actions run passed.
+- Confirmed the latest Vercel deployment was Ready.
+- Tested model calculations in the deployed application.
+
+**Learned:**
+- Learned the importance of documenting pricing assumptions and model-quality limitations.
+- Improved understanding of deployment verification and technical documentation.
+- Learned to distinguish implemented features from future production improvements.
+
+**Stuck on:**
+- The hard $5/day LLM spending cap is not yet implemented.
+- Distributed rate limiting and stronger abuse protection remain necessary.
+- The six-day schedule was not completed across six separate calendar days.
+
+**Tomorrow:**
+- Address remaining security and assignment gaps.
+- Complete the remaining required documentation and final testing.

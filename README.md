@@ -6,9 +6,9 @@ Users can enter workload details, compare model pricing, estimate savings from p
 
 ## Features
 
-- Add and analyze LLM workloads.
+- Add and analyze multiple LLM workloads.
 - Estimate monthly input and output token costs.
-- Compare supported model pricing.
+- Compare model pricing across seven providers.
 - Explore potential savings from model selection, prompt caching, and batch processing.
 - Display estimated monthly and annual savings.
 - Save reports using Supabase.
@@ -79,20 +79,26 @@ Start the development server:
 
 ```bash
 npm run dev
+```
 
-
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open http://localhost:3000 in your browser.
 
 The analyzer is available at:
 
-[http://localhost:3000/analyzer](http://localhost:3000/analyzer)
+http://localhost:3000/analyzer
 
-## Testing
+## Testing and Quality Checks
 
 Run the automated test suite:
 
 ```bash
-npx vitest run
+npm test
+```
+
+Run TypeScript checks:
+
+```bash
+npm run type-check
 ```
 
 Run ESLint:
@@ -120,13 +126,15 @@ Additional project documentation is available in the repository:
 - `RETRO.md` — project retrospective.
 - `GTM.md` — go-to-market strategy.
 - `UNIT_ECONOMICS.md` — unit economics.
-- `CUSTOMER_CONVERSATIONS.md` — genuine customer interview notes.
+- `CUSTOMER_CONVERSATIONS.md` — customer interview notes.
 - `LANDING_COPY.md` — landing page copy.
 - `METRICS.md` — product metrics.
 
 ## Deployment
 
-TokenTuner can be deployed using a Next.js-compatible hosting platform such as [Vercel](https://vercel.com/).
+TokenTuner is deployed on Vercel:
+
+https://token-tuner-uvjs.vercel.app/
 
 Configure the required environment variables in the hosting platform before deployment. Do not upload `.env.local` or commit API secrets.
 
@@ -138,10 +146,6 @@ TokenTuner provides estimates based on its configured model pricing and optimiza
 
 Model recommendations should be evaluated against workload quality requirements before being used in production.
 
-## Live Demo
-
-Try TokenTuner: https://token-tuner-uvjs.vercel.app/
-
 ## Key Technical Decisions
 
 1. **Next.js App Router:** Chosen to keep frontend pages and backend API routes in one application.
@@ -152,16 +156,20 @@ Try TokenTuner: https://token-tuner-uvjs.vercel.app/
 
 ## Demo Video
 
-Watch the TokenTuner walkthrough: https://youtu.be/AIFOYg9BxVg
+Watch the TokenTuner walkthrough:
 
+https://youtu.be/AIFOYg9BxVg
 
 ## Screenshots
 
 ### Homepage
+
 ![TokenTuner Homepage](screenshots/homepage.png)
 
 ### Workload Analyzer
+
 ![TokenTuner Analyzer](screenshots/analyzer.png)
 
 ### Optimization Results
+
 ![TokenTuner Results](screenshots/results.png)

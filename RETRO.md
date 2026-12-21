@@ -8,7 +8,7 @@ One of the most useful achievements was implementing a deterministic cost calcul
 
 I also integrated Supabase to store reports and implemented public report-sharing links. Resend was added for sending report links through email. These integrations helped me understand how a frontend application communicates with external services through backend API routes.
 
-Another positive result was setting up automated tests using Vitest. The project now has 19 passing automated tests across four test files. I also successfully ran ESLint and the production build without errors. Overall, completing the main working features gave me confidence in building and testing a full-stack application.
+Another positive result was setting up automated tests using Vitest. The project now has 20 passing automated tests across four test files. I also successfully ran ESLint and the production build without errors. Overall, completing the main working features gave me confidence in building and testing a full-stack application.
 
 ## 2. What was the most challenging part?
 
@@ -28,7 +28,7 @@ I would strengthen the optimization engine by adding more accurate model eligibi
 
 I would also improve backend security. The current prototype uses basic in-memory rate limiting, which is not sufficient for a production application with multiple server instances. I would replace it with a persistent rate-limiting solution and add stronger request validation, safer public-report handling, and additional protection against automated abuse.
 
-Another improvement would be to add more automated API tests, especially for report creation, email delivery, invalid requests, and failure scenarios. I would also complete dynamic social-sharing images, improve mobile responsiveness, and conduct Lighthouse performance testing. These changes would make TokenTuner more reliable, secure, and useful for real users.
+Another improvement would be to add more automated API tests, especially for report creation, email delivery, invalid requests, and failure scenarios. I would further verify dynamic social-sharing previews, improve mobile responsiveness, and conduct Lighthouse performance testing. These changes would make TokenTuner more reliable, secure, and useful for real users.
 
 
 ## 4. What did I learn?

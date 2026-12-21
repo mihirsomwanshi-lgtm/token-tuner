@@ -4,11 +4,13 @@
 
 TokenTuner helps developers, startups, and businesses understand and reduce their monthly Large Language Model (LLM) API costs.
 
-Many teams choose an AI model based on performance without fully understanding the financial impact of their usage. TokenTuner addresses this problem by estimating monthly costs, comparing alternative models, and explaining potential optimization opportunities.
+Many teams choose AI models based on performance without fully understanding the financial impact of their usage. TokenTuner addresses this problem by estimating monthly costs, comparing alternative models, and explaining potential optimization opportunities.
 
-The main positioning statement is:
+The positioning statement is:
 
 **Understand your AI spending. Find opportunities to optimize. Keep the quality your application needs.**
+
+TokenTuner starts as a free, self-service calculator that does not require users to connect billing accounts.
 
 ## 2. Target Customers
 
@@ -22,20 +24,23 @@ The initial target audience includes:
 
 These customers are likely to value a simple cost calculator that does not require complicated billing integrations.
 
-## 3. Customer Acquisition Channels
+## 3. The Customer's Buying Moment
+
+A useful moment to introduce TokenTuner is when a developer notices that their LLM API bill is increasing, prepares a monthly budget, launches a new AI feature, or considers switching to a cheaper model.
+
+At this point, they need to understand which workloads are expensive and whether a lower-cost alternative could meet their quality requirements.
+
+TokenTuner aims to make that comparison easier before the team commits to a model or changes its production setup.
+
+## 4. Customer Acquisition Channels
 
 ### Developer Communities
 
-Share TokenTuner with relevant communities on Reddit, Hacker News, and developer forums. Useful content could include examples of how changing models or reducing repeated prompts affects monthly costs.
+Share TokenTuner with relevant communities on Reddit, Hacker News, and developer forums. Participate genuinely, follow community rules, and provide useful cost-comparison examples rather than posting repetitive advertisements.
 
 ### Technical Content
 
-Publish practical articles and tutorials about:
-
-- Comparing LLM API pricing.
-- Estimating monthly token usage.
-- Prompt caching and batch processing.
-- Choosing models based on workload requirements.
+Publish practical articles about comparing LLM API pricing, estimating token usage, prompt caching, batch processing, and selecting models based on workload requirements.
 
 ### Social Media
 
@@ -43,46 +48,47 @@ Use LinkedIn and X to share short demonstrations, cost comparison examples, and 
 
 ### Direct Outreach
 
-Contact small AI startups and independent developers with a short product demonstration and request feedback.
+Contact small AI startups and independent developers with a short demonstration and request honest product feedback.
 
-## 4. Launch Strategy
+## 5. Plan to Acquire the First 100 Users
 
-The initial launch should focus on a free, self-service calculator.
+The first 100 users will be an initial validation goal, not an existing achievement.
 
-The first version should make it easy to enter workload details manually, view estimated costs, and share a report.
+A proposed acquisition plan is:
 
-AI-assisted workload extraction can be offered as an optional convenience feature when API access and budget are available. Manual entry must remain available.
+- Reach out personally to 30 indie developers and technical founders.
+- Share useful demonstrations in 3 relevant developer communities, subject to their posting rules.
+- Publish 4 educational posts explaining practical LLM cost examples.
+- Ask early users to share their reports and recommend the calculator to colleagues.
+- Collect feedback from users who complete an analysis and identify where they struggle.
 
-The initial objective is learning from real usage rather than immediately maximizing revenue.
+The goal is to attract users who actually work with LLM APIs rather than general website visitors.
 
-## 5. Conversion Strategy
+## 6. Week-One Targets
 
-Potential conversion opportunities include:
+The following are proposed targets, not measured results:
 
-- Returning visitors who want to compare additional workloads.
-- Users who share reports with teammates.
-- Teams that need more detailed cost analysis.
-- Users who request notifications when supported model prices change.
+| Metric | Week-one target |
+|---|---:|
+| Website visitors | 100 |
+| Calculator starts | 30 |
+| Completed analyses | 20 |
+| Saved or shared reports | 5 |
+| Feedback responses | 5 |
+| Returning users | 3 |
 
-A future paid plan could offer saved workspaces, multiple projects, team reports, and more advanced optimization analysis.
+These targets will help determine whether the product solves a real problem and where users abandon the workflow.
 
-## 6. Success Metrics
+## 7. Conversion Strategy
 
-Early success should be measured through:
+Potential future conversion opportunities include teams needing multiple project workspaces, saved reports, team collaboration, and more advanced optimization analysis.
 
-- Website visitors.
-- Calculator starts.
-- Completed cost analyses.
-- Reports saved.
-- Reports shared.
-- Email signups.
-- Returning users.
-- Feedback from target customers.
+The initial product should remain free while demand is validated. A paid plan should only be considered after users demonstrate a willingness to pay for additional functionality.
 
-## 7. Risks and Assumptions
+## 8. Risks and Assumptions
 
-The strategy assumes developers are interested in understanding and optimizing LLM spending. This assumption must be validated through actual user conversations and product usage.
+The strategy assumes developers are interested in understanding and optimizing LLM spending. This must be validated through genuine customer conversations and product usage.
 
-Pricing accuracy is essential for trust. TokenTuner must clearly communicate that estimates depend on published provider pricing and may differ from actual invoices.
+Pricing accuracy is essential for trust. Estimates depend on published provider pricing and workload assumptions, so they may differ from actual invoices.
 
-The initial launch should avoid expensive advertising. Free developer communities, useful educational content, and direct feedback are more suitable for validating an early-stage product.
+The initial launch should avoid expensive advertising. Developer communities, educational content, and direct feedback are more appropriate for validating an early-stage product.

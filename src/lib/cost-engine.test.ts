@@ -59,4 +59,21 @@ describe("calculateMonthlyCost", () => {
       })
     ).toThrow();
   });
+
+
+  it("calculates input-only workload costs correctly", () => {
+    const result = calculateMonthlyCost({
+      monthlyRequests: 1000,
+      averageInputTokens: 2000,
+      averageOutputTokens: 0,
+      pricing: {
+        inputPerMillionUsd: 3,
+        outputPerMillionUsd: 10,
+      },
+    });
+
+    // 1,000 × 2,000 input tokens × $3 per million = $6
+    expect(result).toBeCloseTo(6);
+  });
+
 });

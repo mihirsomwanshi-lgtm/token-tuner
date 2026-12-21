@@ -2,98 +2,98 @@
 
 ## 1. Purpose
 
-TokenTuner needs measurable indicators to understand whether users find the product useful, whether the cost calculator works reliably, and whether the product can eventually support a sustainable business.
+TokenTuner needs measurable indicators to understand whether users find the product useful, whether cost calculations work reliably, and whether the product can eventually support a sustainable business.
 
-The initial focus should be product engagement, reliability, and user feedback rather than revenue.
+The initial focus is product value, activation, reliability, and user feedback rather than revenue.
 
-## 2. Acquisition Metrics
+## 2. North Star Metric
 
-Measure how users discover TokenTuner.
+**North Star: Weekly Successful Cost Analyses**
 
-- Website visitors.
-- Unique visitors.
+This measures the number of completed cost analyses per week. A successful analysis means a visitor has entered a workload and received a cost estimate and optimization results.
+
+This metric reflects TokenTuner's primary value: helping users understand and compare estimated LLM costs.
+
+The target should initially be to increase successful analyses week over week while maintaining calculation reliability.
+
+## 3. Input Metrics
+
+These indicators help explain changes in the North Star metric.
+
+**Acquisition**
+- Website visitors and unique visitors.
 - Traffic sources.
 - Landing page conversion rate.
 - New versus returning visitors.
 
-## 3. Activation Metrics
-
-Activation indicates whether a visitor successfully experiences the main product value.
-
-Track:
-
+**Activation**
 - Analyzer page visits.
 - Workload entries started.
 - Workload analyses completed.
+- Analysis completion rate.
+
+**Engagement**
+- Analyses per visitor.
+- Number of workloads compared.
 - Reports successfully saved.
 - Shareable reports generated.
+- Returning visitors.
 
-A useful activation definition is a visitor who completes at least one cost analysis.
-
-## 4. Engagement Metrics
-
-Measure whether users continue interacting with the product.
-
-- Cost analyses per user.
-- Number of workloads created.
-- Reports shared.
-- Email report requests.
-- Returning users.
-- Repeat analyses.
-
-## 5. Reliability Metrics
-
-The calculator must be accurate and dependable.
-
-Track:
-
-- API request success rate.
-- API validation failure rate.
+**Reliability**
+- Cost analysis success and failure rates.
+- Input validation failure rate.
 - Database save success rate.
 - Email delivery success rate.
 - AI extraction success and fallback rates.
-- Production build status.
 - Automated test pass rate.
 
-Cost calculations should be tested with known input values to prevent accidental financial calculation errors.
+## 4. Instrumentation Plan
 
-## 6. Cost and Business Metrics
+These are proposed analytics events; they should not be treated as implemented until instrumentation is added and verified.
 
-As the product grows, monitor:
+| Event | When to record |
+|---|---|
+| `analyzer_opened` | Visitor opens the analyzer |
+| `workload_started` | Visitor begins entering a workload |
+| `analysis_completed` | Cost analysis finishes successfully |
+| `analysis_failed` | Analysis fails |
+| `report_saved` | Report is saved successfully |
+| `report_shared` | A shareable report is generated |
+| `intake_fallback` | AI intake falls back to manual entry |
 
-- Hosting expenses.
-- Database expenses.
-- Email delivery expenses.
-- AI API expenses.
-- Monthly recurring revenue.
-- Paying customers.
-- Customer acquisition cost.
-- Gross margin.
+Use privacy-conscious analytics. Do not send email addresses, company names, full workload descriptions, API keys, or other sensitive information to analytics services. Prefer anonymous session identifiers and aggregated measurements.
 
-The AI extraction feature should have a configurable spending limit to prevent unexpected API costs.
+## 5. Reliability and Business Metrics
 
-## 7. Privacy and Data Protection
+Monitor:
+- Cost calculation correctness using automated tests.
+- Report retrieval and database errors.
+- Hosting, database, email, and AI API expenses.
+- Monthly recurring revenue and paying customers if monetization is introduced.
+- Customer acquisition cost and gross margin when sufficient business data exists.
 
-Only collect information necessary to operate and improve TokenTuner.
+The optional AI intake should have a configurable spending limit. This is an important engineering requirement, not a metric that should be assumed to be implemented.
 
-Public reports must not expose private email addresses or company information. Any future analytics implementation should avoid collecting sensitive workload information unnecessarily.
+## 6. Pivot Metric
 
-## 8. Initial Success Criteria
+A key pivot signal would be a consistently low percentage of visitors completing their first cost analysis despite receiving relevant traffic.
 
-The following are proposed targets, not measured results:
+For example, if fewer than 20% of analyzer visitors complete an analysis over a meaningful observation period, investigate usability, onboarding, and input complexity.
+
+If interviews and usage data show that users value expense tracking more than model optimization, consider shifting toward broader AI expense tracking. The 20% threshold is a proposed decision rule, not an observed result.
+
+## 7. Initial Success Criteria
+
+These are proposed targets, not measured results:
 
 - At least 95% successful cost analysis requests.
 - At least 99% successful report retrieval requests.
 - Zero known cases of private email information appearing on public reports.
 - All automated tests passing.
-- Successful report sharing and email delivery tests.
+- Successful report-sharing and email-delivery tests.
 
-These targets should be reviewed after real usage data becomes available.
+## 8. Review Process
 
-## 9. Next Steps
+Once analytics are implemented, review the metrics weekly. Identify where visitors abandon the workflow, investigate failures, and use customer feedback to prioritize improvements.
 
-Add privacy-conscious analytics after the product is deployed.
-
-Review metrics weekly, identify where users abandon the workflow, and use feedback to prioritize improvements.
-
-Do not report hypothetical targets as actual product performance.
+Never present proposed targets or hypothetical projections as actual product performance.

@@ -1,84 +1,81 @@
 # Customer Conversations
 
-## Interview 1
+**Research note:** These are three genuine conversations. Interviewees are identified anonymously. Quotation marks are used only for answers originally recorded as their words. Additional details are interview summaries, not verbatim quotations. Unknown information is marked as unknown.
 
-**Status:** Genuine conversation conducted.
+## Interview 1 — Student A
 
-**Question 1: Do you currently use AI tools?**
+**Role:** Student
+**Project stage:** Building a prototype for a college project
+**AI service:** Claude API
+**Billing:** Pay-as-you-go
+**Monthly API spend:** Unknown
+**API request volume:** Unknown
+**API budget limit:** Unknown
 
-Response: "Yes."
+Student A is developing a chatbot prototype for a college project using the Claude API. They pay for API usage on a pay-as-you-go basis. They identified API costs as a problem for the project and said they would use TokenTuner to compare alternatives. Their preference is to balance cost and response quality rather than automatically choosing the cheapest model.
 
-**Question 2: Do you pay for AI tools, and do you know how much you spend each month?**
+Student A is already considering switching to a cheaper model, although they did not identify which provider or model they might choose. Their exact monthly API spending, request volume, and project budget limit were not available during the interview.
 
-Response: "They don't know how much they spend."
+**Recorded original responses:**
+- "Yes."
+- "They don't know how much they spend."
+- "No they not suggest."
+- "They don't know."
 
-**Question 3: Would a tool that estimates AI costs and suggests cheaper models be useful?**
+The original response about whether a cost-optimization tool would be useful was unclear. A later follow-up clarified that Student A would use TokenTuner to compare alternatives.
 
-Response: "No they not suggest."
+**Key learning:** A student building an AI chatbot can experience API cost concerns even at the prototype stage. Cost comparisons should also explain the quality trade-offs involved in switching models.
 
-**Follow-up: Why?**
+**Product impact:** Prioritize comparing cheaper models while making quality trade-offs understandable. Avoid assuming a user's monthly spend when it is unknown.
 
-Response: "They don't know."
+## Interview 2 — Freelancer B
 
-**Key learning:**
+**Role:** Independent freelancer
+**Work:** Freelance content writing
+**AI services:** Claude subscription and separate Claude API usage
+**Subscription spending:** Approximately ₹500 per month
+**API spending:** Unknown
 
-The interviewee uses AI tools but does not know their spending. Their response about whether cost estimation and cheaper-model suggestions would be useful was unclear, so it should not be treated as a positive or negative finding without clarification.
+Freelancer B uses Claude and pays approximately ₹500 per month for a regular subscription. They also pay separately for Claude API usage, which they use for freelance content writing. The API spending amount could not be recalled, so the subscription payment should not be mistaken for their API bill.
 
-## Interview 2
+Freelancer B is interested in saving money where possible. They said they would consider switching to another AI provider if it offered similar writing quality at a lower API cost. They work independently rather than as part of an agency or team.
 
-**Status:** Genuine conversation conducted.
+**Recorded original responses:**
+- "Yes, he uses Claude."
+- "₹500 per month."
+- "Yes, it is useful."
+- "Save money."
 
-**Question 1: Do you currently use AI tools?**
+**Key learning:** An independent freelancer may use both a consumer subscription and separately billed API services. These costs should be distinguished when estimating AI spending.
 
-Response: "Yes, he uses Claude."
+**Product impact:** TokenTuner should make it easy to compare API costs across providers while considering whether the alternative can maintain acceptable writing quality.
 
-**Question 2: Do you pay for AI tools? Approximately how much do you spend per month?**
+## Interview 3 — Student C
 
-Response: "₹500 per month."
+**Role:** Student currently in college
+**Main use:** Coding for college assignments and projects
+**AI service:** Regular Gemini app
+**Subscription spending:** Approximately ₹399 per month
+**LLM API usage:** No; uses the regular Gemini app
 
-**Question 3: Would a tool that estimates your AI costs and suggests cheaper models be useful?**
+Student C uses the regular Gemini app for coding assignments and college projects. They pay approximately ₹399 per month for a Gemini subscription, but do not use Gemini API or another LLM API. This interview therefore provides useful information about subscription users, but does not qualify as an API-payer interview.
 
-Response: "Yes, it is useful."
+Student C was interested in tracking AI expenses and said they would use TokenTuner if it helped them become more aware of their spending on AI tools.
 
-**Question 4: Why would this tool be useful?**
+**Recorded original responses:**
+- "Gemini."
+- "Mostly yes."
+- "Yes."
+- "Tracking AI expenses."
 
-Response: "Save money."
+**Key learning:** Some AI users care about understanding their overall spending, even when they use consumer subscriptions rather than APIs.
 
-**Key learning:**
-
-The interviewee uses Claude and spends approximately ₹500 per month on AI tools. They are interested in cost estimation and cheaper alternatives because they want to save money.
-
-## Interview 3
-
-**Status:** Genuine conversation conducted.
-
-**Question 1: Do you currently use AI tools?**
-
-Response: "Gemini."
-
-**Question 2: Do you pay for AI tools? Approximately how much do you spend per month?**
-
-Response: "Mostly yes."
-
-**Additional spending information:** ₹399.
-
-**Question 3: Would a tool that estimates your AI costs and suggests cheaper models be useful?**
-
-Response: "Yes."
-
-**Question 4: Why would this tool be useful?**
-
-Response: "Tracking AI expenses."
-
-**Key learning:**
-
-The interviewee uses Google Gemini and shared a spending amount of ₹399. They expressed interest in a tool that tracks AI expenses. This supports the importance of expense visibility and cost tracking in TokenTuner.
+**Product impact:** Clear cost tracking and understandable spending summaries may also appeal to subscription users, although API optimization remains the main focus of this project.
 
 ## Overall Findings
 
-The three conversations suggest two useful themes:
+Two of the three interviewees confirmed that they pay separately for LLM API usage: Student A uses Claude API for a college chatbot prototype, and Freelancer B uses Claude API for freelance content writing. Student C uses a paid Gemini subscription but does not use an LLM API.
 
-1. **Cost awareness:** Some AI users do not know how much they spend.
-2. **Cost savings and tracking:** Interviewees expressed interest in saving money and tracking AI expenses.
+The conversations suggest three potential needs: reducing API costs, balancing price with response quality, and improving awareness of AI spending. These are early qualitative observations, not proof of market demand.
 
-These are early qualitative findings from three conversations, not proof of overall market demand.
+**Research limitations:** Exact API spending was not available for either confirmed API payer. Monthly request volumes were not established. The recorded conversations do not contain three independently verifiable direct quotes per interview, and no additional quotations have been invented. Company names and company stages were not collected. Further interviews with API-paying users and more detailed spending questions are needed to meet the full research requirements.

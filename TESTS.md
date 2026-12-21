@@ -10,11 +10,12 @@
 
 ## 2. Cost Engine Tests
 
-Four automated tests cover:
+Five automated tests cover:
 - Correct calculation of input and output token costs.
 - Zero monthly requests producing zero cost.
 - Rejection of negative request volume.
 - Rejection of invalid negative pricing.
+- Correct calculation of input-only workload costs when output tokens are zero.
 
 ## 3. Optimization Lever Tests
 
@@ -58,11 +59,13 @@ These are manual checks, not part of the 19 automated Vitest tests.
 
 ## 7. Latest Test Results
 
-Command: `npx vitest run`
+Command: `npm test`
 
 - Test files: 4 passed
-- Tests: 19 passed
+- Tests: 20 passed
 - Failed: 0
+
+Latest verified run: December 21, 2026.
 
 Latest verified run: December 20, 2026.
 
