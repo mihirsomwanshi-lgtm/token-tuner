@@ -15,11 +15,12 @@ All prices and financial projections below are hypothetical planning assumptions
 Potential future revenue streams include:
 
 - **Free:** Basic workload entry, cost estimates, and shareable reports.
-- **Pro ($10/month):** Multiple saved projects, advanced comparisons, and historical reports.
+- **Pro ($20/month):** Multiple saved projects, advanced comparisons, and historical reports.
 - **Team ($30/month):** Shared workspaces, team reporting, and collaboration.
 - **Enterprise:** Custom reporting and organizational features, with individually negotiated pricing.
 
 These plans are proposals. Paid subscriptions are not currently implemented.
+
 
 ## 3. Customer Acquisition Channels and CAC
 
@@ -31,6 +32,7 @@ For planning purposes, assume:
 - Monthly acquisition spending: $500.
 - New paying customers attributed to that spending: 20.
 - Illustrative CAC: $500 / 20 = $25 per paying customer.
+At the hypothetical 0.5% visitor-to-paid conversion rate described in Section 4, acquiring 20 paying customers would require approximately 4,000 qualified website visitors. This is an implied planning estimate, not an observed result.
 
 This $25 CAC is a target assumption, not a measured result. Founder time and unpaid marketing effort are not included, so the true economic acquisition cost could be higher.
 
@@ -57,6 +59,14 @@ The core calculator uses deterministic TypeScript calculations and does not requ
 
 Before enabling AI extraction at scale, TokenTuner must measure cost per successful extraction and enforce a hard daily spending limit.
 
+AI extraction unit economics should be tracked as:
+
+- Cost per successful extraction = Total AI API spending / Successful extractions.
+- Extraction failure rate = Failed extraction requests / Total extraction requests.
+- Average cost per request = Total AI API spending / Total extraction requests.
+
+These metrics should be reviewed alongside the daily spending cap before increasing usage.
+
 ## 6. Illustrative Path to $1 Million ARR
 
 Assume the future Pro plan costs $20 per month.
@@ -64,6 +74,7 @@ Assume the future Pro plan costs $20 per month.
 - Required paying customers: approximately 4,167.
 - Monthly recurring revenue: 4,167 × $20 = $83,340.
 - Annual recurring revenue: $83,340 × 12 = $1,000,080.
+This calculation represents gross subscription revenue before payment processing fees, hosting, database costs, support, taxes, refunds, and customer churn.
 
 At the hypothetical $25 CAC, acquiring 4,167 paying customers would require approximately $104,175 in acquisition spending, excluding churn and other costs.
 
