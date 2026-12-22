@@ -140,7 +140,7 @@
 - Learned to distinguish implemented features from future production improvements.
 
 **Stuck on:**
-- The hard $5/day LLM spending cap is not yet implemented.
+-The Supabase-backed $5/day LLM spending budget is implemented, but its complete reservation and settlement lifecycle has not yet been verified through a successful live AI request.
 - Distributed rate limiting and stronger abuse protection remain necessary.
 - The six-day schedule was not completed across six separate calendar days.
 
