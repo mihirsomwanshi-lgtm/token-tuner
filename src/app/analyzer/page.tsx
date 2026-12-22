@@ -363,7 +363,7 @@ quality: workload.quality,
   </div>
 
   <p className="mb-4 text-sm text-slate-400">
-    Describe your AI workload in plain English. We'll extract editable estimates for the cost analyzer.
+    Describe your AI workload in plain English. We&apos;ll extract editable estimates for the cost analyzer.
   </p>
 
   <textarea
