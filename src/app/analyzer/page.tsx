@@ -367,12 +367,24 @@ quality: workload.quality,
   </p>
 
   <textarea
-   <label
+    
+<label
   htmlFor="ai-description"
   className="mb-2 block text-sm text-slate-300"
 >
   Describe your AI workload
 </label>
+
+<textarea
+  id="ai-description"
+  value={aiDescription}
+  onChange={(e) => setAiDescription(e.target.value)}
+  placeholder="Example: I run a customer support chatbot handling 10,000 requests per month..."
+  rows={4}
+  maxLength={2000}
+  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none focus:border-teal-400"
+/>
+
 
 <textarea
   id="ai-description"
@@ -525,7 +537,7 @@ quality: workload.quality,
 ))}
                 <div>
                   <label
-                    <label
+                    
   htmlFor={`task-${workload.id}`}
   className="mb-2 block text-sm text-slate-300"
 >
