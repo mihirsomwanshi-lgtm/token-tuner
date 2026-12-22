@@ -39,6 +39,9 @@ export default function AnalyzerPage() {
   const [workloads, setWorkloads] = useState<Workload[]>([
     newWorkload(1),
   ]);
+  const [description, setDescription] = useState("");
+const [intakeLoading, setIntakeLoading] = useState(false);
+const [intakeMessage, setIntakeMessage] = useState("");
  const [results, setResults] = useState<
   {
     name: string;
@@ -52,6 +55,64 @@ const [workloadsLoaded, setWorkloadsLoaded] = useState(false);
 const [saving, setSaving] = useState(false);
 const [shareLink, setShareLink] = useState("");
 const [email, setEmail] = useState("");
+  async function analyzeDescription() {
+  if (description.trim().length < 10) {
+    setIntakeMessage("Please enter at least 10 characters.");
+    return;
+  }
+
+  setIntakeLoading(true);
+  setIntakeMessage("");
+
+  try {
+    const response = await fetch("/api/intake", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ description }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      setIntakeMessage(
+        data.message || "AI intake unavailable. Please use manual entry."
+      );
+      return;
+    }
+
+    const extracted = data.workload;
+    const matchingModel = MODEL_PRICING.find(
+      (item) =>
+        item.provider === extracted.provider &&
+        item.model === extracted.model
+    );
+    const fallbackModel = MODEL_PRICING.find(
+      (item) => item.provider === extracted.provider
+    );
+
+    setWorkloads([
+      {
+        id: Date.now(),
+        name: extracted.name,
+        provider: extracted.provider,
+        model: matchingModel?.id ?? fallbackModel?.id ?? "",
+        requests: String(extracted.monthlyRequests),
+        inputTokens: String(extracted.averageInputTokens),
+        outputTokens: String(extracted.averageOutputTokens),
+        task: extracted.task,
+        quality: extracted.quality,
+        cacheShare: String(extracted.repeatedInputShare),
+        batchShare: String(extracted.batchEligibleShare),
+      },
+    ]);
+
+    setIntakeMessage("Workload details extracted. Please review them.");
+  } catch {
+    setIntakeMessage("AI intake failed. Please use manual entry.");
+  } finally {
+    setIntakeLoading(false);
+  }
+}
 const [sendingEmail, setSendingEmail] = useState(false);
 
 async function saveReport() {
@@ -288,6 +349,34 @@ quality: workload.quality,
         </div>
 
         <div className="space-y-7">
+          <div className="rounded-xl border border-gray-200 p-5 space-y-4">
+  <h2 className="text-lg font-semibold">Describe your AI workload</h2>
+  <p className="text-sm text-gray-500">
+    Explain what your application does and how it uses AI. We’ll try to
+    extract the workload details for you.
+  </p>
+
+  <textarea
+    value={description}
+    onChange={(e) => setDescription(e.target.value)}
+    placeholder="Example: My chatbot handles 10,000 requests per month. Each request uses around 1,000 input tokens and 500 output tokens..."
+    rows={4}
+    className="w-full rounded-lg border border-gray-300 p-3 text-sm"
+  />
+
+  <button
+    type="button"
+    onClick={analyzeDescription}
+    disabled={intakeLoading}
+    className="rounded-lg bg-blue-600 px-5 py-2.5 text-white disabled:opacity-50"
+  >
+    {intakeLoading ? "Analyzing..." : "Extract workload with AI"}
+  </button>
+
+  {intakeMessage && (
+    <p className="text-sm text-gray-600">{intakeMessage}</p>
+  )}
+</div>
           {workloads.map((workload, index) => (
             <section
               key={workload.id}
