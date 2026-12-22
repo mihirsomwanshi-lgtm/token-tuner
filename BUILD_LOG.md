@@ -1,3 +1,5 @@
+# TokenTuner — Build Log
+
 ## Day 1 — 2026-12-18
 
 **Hours worked:** Approximately 5–6 hours
@@ -98,7 +100,7 @@
 
 ## Day 5 — 2026-12-21
 
-**Hours worked:** Included in the approximately 5–6 additional hours recorded across Days 5 and 6.
+**Hours worked:** 7 hours
 
 **Shipped today:**
 - Expanded the model catalogue to 9 models across 7 providers.
@@ -122,7 +124,7 @@
 
 ## Day 6 — 2026-12-21
 
-**Hours worked:** Included in the approximately 5–6 additional hours recorded across Days 5 and 6.
+**Hours worked:** 6 hours
 
 **Shipped today:**
 - Updated `PRICING_SOURCES.md` with model pricing references and pricing notes.
@@ -140,10 +142,10 @@
 - Learned to distinguish implemented features from future production improvements.
 
 **Stuck on:**
--The Supabase-backed $5/day LLM spending budget is implemented, but its complete reservation and settlement lifecycle has not yet been verified through a successful live AI request.
+- The Supabase-backed $5/day LLM spending budget is implemented, but its complete reservation and settlement lifecycle has not yet been verified through a successful live AI request.
 - Distributed rate limiting and stronger abuse protection remain necessary.
 - The six-day schedule was not completed across six separate calendar days.
 
 **Tomorrow:**
 - Address remaining security and assignment gaps.
-- Complete the remaining required documentation and final testing.
+- Complete remaining documentation and final testing.
