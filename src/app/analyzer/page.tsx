@@ -54,6 +54,75 @@ const [saving, setSaving] = useState(false);
 const [shareLink, setShareLink] = useState("");
 const [email, setEmail] = useState("");
 const [sendingEmail, setSendingEmail] = useState(false);
+  const [aiDescription, setAiDescription] = useState("");
+const [aiLoading, setAiLoading] = useState(false);
+const [aiMessage, setAiMessage] = useState("");
+  async function generateAIWorkload() {
+  if (aiDescription.trim().length < 10) {
+    setAiMessage("Please describe your workload in at least 10 characters.");
+    return;
+  }
+
+  setAiLoading(true);
+  setAiMessage("");
+
+  try {
+    const response = await fetch("/api/intake", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ description: aiDescription }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || "AI intake failed.");
+    }
+
+    const item = data.workload;
+    const selectedModel = MODEL_PRICING.find(
+      (model) =>
+        model.provider === item.provider &&
+        model.model.toLowerCase() === item.model.toLowerCase()
+    );
+
+    const fallbackModel = MODEL_PRICING.find(
+      (model) => model.provider === item.provider
+    );
+
+    const model = selectedModel || fallbackModel;
+
+    if (!model) {
+      throw new Error("Could not match the AI-selected model.");
+    }
+
+    setWorkloads((current) => [
+      ...current,
+      {
+        id: Math.max(0, ...current.map((w) => w.id)) + 1,
+        name: item.name,
+        provider: item.provider,
+        model: model.id,
+        requests: String(item.monthlyRequests),
+        inputTokens: String(item.averageInputTokens),
+        outputTokens: String(item.averageOutputTokens),
+        task: item.task,
+        quality: item.quality,
+        cacheShare: String(item.repeatedInputShare),
+        batchShare: String(item.batchEligibleShare),
+      },
+    ]);
+
+    setAiMessage("Workload extracted! Please review the fields below.");
+    setAiDescription("");
+  } catch (error) {
+    setAiMessage(
+      error instanceof Error ? error.message : "Something went wrong."
+    );
+  } finally {
+    setAiLoading(false);
+  }
+}
 async function saveReport() {
   if (results.length === 0) {
     alert("Please calculate your costs first.");
