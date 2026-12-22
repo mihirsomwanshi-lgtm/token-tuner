@@ -95,6 +95,14 @@ The following are proposed targets, not measured results:
 
 These targets will help determine whether the product solves a real problem and where users abandon the workflow.
 
+The following conversion rates will also be monitored:
+
+- Visitor-to-start rate = Calculator starts / Website visitors.
+- Start-to-completion rate = Completed analyses / Calculator starts.
+- Report-sharing rate = Saved or shared reports / Completed analyses.
+
+These metrics will be measured using actual product analytics once tracking is implemented. The initial targets are planning assumptions, not observed conversion rates.
+
 ## 8. Conversion Strategy
 
 Potential future conversion opportunities include teams needing multiple project workspaces, saved reports, team collaboration, and more advanced optimization analysis.
