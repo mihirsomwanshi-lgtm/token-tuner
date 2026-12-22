@@ -24,7 +24,23 @@ The initial target audience includes:
 
 These customers are likely to value a simple cost calculator that does not require complicated billing integrations.
 
-## 3. The Customer's Buying Moment
+## 3. Competitive Differentiation
+
+Developers can estimate LLM costs using provider pricing pages, spreadsheets, or general-purpose cost calculators. However, these approaches may require users to manually compare several models and optimization strategies.
+
+TokenTuner aims to simplify this process by bringing workload-based cost estimation, model price comparisons, and optimization opportunities into one workflow.
+
+Its initial differentiators are:
+
+- No billing-account connection required.
+- Workload-based monthly cost estimates.
+- Comparisons across multiple model providers.
+- Visibility into potential savings from caching, batching, and model selection.
+- Shareable reports for reviewing and communicating cost estimates.
+
+TokenTuner does not guarantee equivalent model quality or exact invoice-level savings. Its recommendations are estimates that users should validate against their actual workloads.
+
+## 4. The Customer's Buying Moment
 
 A useful moment to introduce TokenTuner is when a developer notices that their LLM API bill is increasing, prepares a monthly budget, launches a new AI feature, or considers switching to a cheaper model.
 
@@ -32,7 +48,7 @@ At this point, they need to understand which workloads are expensive and whether
 
 TokenTuner aims to make that comparison easier before the team commits to a model or changes its production setup.
 
-## 4. Customer Acquisition Channels
+## 5. Customer Acquisition Channels
 
 ### Developer Communities
 
@@ -50,7 +66,7 @@ Use LinkedIn and X to share short demonstrations, cost comparison examples, and 
 
 Contact small AI startups and independent developers with a short demonstration and request honest product feedback.
 
-## 5. Plan to Acquire the First 100 Users
+## 6. Plan to Acquire the First 100 Users
 
 The first 100 users will be an initial validation goal, not an existing achievement.
 
@@ -64,7 +80,7 @@ A proposed acquisition plan is:
 
 The goal is to attract users who actually work with LLM APIs rather than general website visitors.
 
-## 6. Week-One Targets
+## 7. Week-One Targets
 
 The following are proposed targets, not measured results:
 
@@ -79,16 +95,30 @@ The following are proposed targets, not measured results:
 
 These targets will help determine whether the product solves a real problem and where users abandon the workflow.
 
-## 7. Conversion Strategy
+## 8. Conversion Strategy
 
 Potential future conversion opportunities include teams needing multiple project workspaces, saved reports, team collaboration, and more advanced optimization analysis.
 
 The initial product should remain free while demand is validated. A paid plan should only be considered after users demonstrate a willingness to pay for additional functionality.
 
-## 8. Risks and Assumptions
+## 9. Risks and Assumptions
 
 The strategy assumes developers are interested in understanding and optimizing LLM spending. This must be validated through genuine customer conversations and product usage.
 
 Pricing accuracy is essential for trust. Estimates depend on published provider pricing and workload assumptions, so they may differ from actual invoices.
 
 The initial launch should avoid expensive advertising. Developer communities, educational content, and direct feedback are more appropriate for validating an early-stage product.
+
+## 10. Feedback and Learning Loop
+
+TokenTuner will collect feedback from early users to understand whether its cost estimates and recommendations are useful.
+
+The initial feedback process will include:
+
+- Asking users which features they found most useful.
+- Identifying confusing steps in the workload and cost-analysis process.
+- Recording requested features and common problems.
+- Reviewing feedback weekly and prioritising improvements.
+- Tracking whether users return and share reports.
+
+Feedback will be collected through direct conversations and a simple feedback form. No customer feedback or validation will be claimed until it has actually been collected.
