@@ -52,6 +52,8 @@ export default function AnalyzerPage() {
 const [workloadsLoaded, setWorkloadsLoaded] = useState(false);
 const [saving, setSaving] = useState(false);
 const [shareLink, setShareLink] = useState("");
+  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState("");
 
 const [sendingEmail, setSendingEmail] = useState(false);
 
