@@ -633,6 +633,34 @@ quality: workload.quality,
         Estimated annual savings: $
         {result.optimization.annualSavings.toFixed(2)}
       </p>
+      <div className="mt-4 rounded-lg border border-teal-400/30 bg-teal-400/5 p-4">
+  <h3 className="text-sm font-semibold text-teal-300">
+    Meterline committed capacity offer
+  </h3>
+  <p className="mt-2 text-sm text-slate-300">
+    Eligible teams may receive a 20% discount on committed capacity
+    through Meterline, subject to eligibility and offer terms.
+  </p>
+  <p className="mt-2 text-xs text-slate-500">
+    Illustrative offer only. This potential discount is not included
+    in the cost or savings estimates above.
+  </p>
+</div>
+      
+      <div className="mt-5 rounded-lg border border-teal-400/30 bg-teal-400/5 p-4">
+  <h3 className="text-sm font-semibold text-teal-300">
+    Meterline committed capacity offer
+  </h3>
+  <p className="mt-2 text-sm text-slate-300">
+    Eligible workloads may qualify for a 20% discount through
+    Meterline committed capacity.
+  </p>
+  <p className="mt-2 text-xs text-slate-400">
+    Illustrative offer only. Eligibility and final pricing depend
+    on Meterline terms. This discount is not included in the
+    optimized cost or savings calculations above.
+  </p>
+</div>
     </div>
 
     <p className="mt-4 text-sm text-slate-400">
