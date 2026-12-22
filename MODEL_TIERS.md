@@ -53,7 +53,7 @@ TokenTuner currently includes nine models across seven providers.
 | GPT-5.4 mini | OpenAI | Unassigned | Task-specific comparison required |
 | Claude Sonnet 5 | Anthropic | Unassigned | Independent workload validation required |
 | Claude Haiku 4.5 | Anthropic | Unassigned | Public benchmark research and workload validation required |
-| DeepSeek V4.1 Flash | DeepSeek | Unassigned | Public benchmark research and workload validation required |
+| DeepSeek V4.1 Flash 1214 | DeepSeek | Unassigned | Public benchmark research and workload validation required |
 | DeepSeek V4 Pro | DeepSeek | Unassigned | Independent workload validation required |
 | Gemini 3.8 Flash | Google Gemini | Unassigned | Independent workload validation required |
 | Mistral Small 4 | Mistral | Unassigned | Independent workload validation required |
