@@ -386,9 +386,9 @@ quality: workload.quality,
   />
 
   <div className="mt-3 flex items-center justify-between gap-3">
-    <span className="text-xs text-slate-500">
-      {aiDescription.length}/2000 characters
-    </span>
+  <span className="text-xs text-slate-300">
+  {aiDescription.length}/2000 characters
+</span>
 
     <button
       type="button"
