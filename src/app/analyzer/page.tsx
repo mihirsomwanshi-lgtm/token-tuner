@@ -356,8 +356,48 @@ quality: workload.quality,
           </p>
         </div>
 
+        <section className="mb-7 rounded-2xl border border-teal-400/30 bg-slate-900/60 p-6">
+  <div className="mb-4 flex items-center gap-2 text-teal-300">
+    <Sparkles size={18} />
+    <h2 className="text-lg font-semibold">AI workload intake</h2>
+  </div>
+
+  <p className="mb-4 text-sm text-slate-400">
+    Describe your AI workload in plain English. We'll extract editable estimates for the cost analyzer.
+  </p>
+
+  <textarea
+    value={aiDescription}
+    onChange={(e) => setAiDescription(e.target.value)}
+    placeholder="Example: I run a customer support chatbot handling 10,000 requests per month..."
+    rows={4}
+    maxLength={2000}
+    className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none focus:border-teal-400"
+  />
+
+  <div className="mt-3 flex items-center justify-between gap-3">
+    <span className="text-xs text-slate-500">
+      {aiDescription.length}/2000 characters
+    </span>
+
+    <button
+      type="button"
+      onClick={generateAIWorkload}
+      disabled={aiLoading}
+      className="rounded-lg bg-teal-500 px-5 py-2.5 text-sm font-semibold text-slate-950 disabled:opacity-50"
+    >
+      <Sparkles size={16} className="mr-2 inline" />
+      {aiLoading ? "Analyzing..." : "Extract workload"}
+    </button>
+  </div>
+
+  {aiMessage && (
+    <p className="mt-3 text-sm text-teal-300">{aiMessage}</p>
+  )}
+</section>
+        
         <div className="space-y-7">
-         
+
           {workloads.map((workload, index) => (
             <section
               key={workload.id}
