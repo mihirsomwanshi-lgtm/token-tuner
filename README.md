@@ -182,3 +182,47 @@ https://youtu.be/AIFOYg9BxVg
 ### Optimization Results
 
 ![TokenTuner Results](screenshots/results.png)
+
+## Lighthouse Mobile Audit
+
+Lighthouse mobile audits were conducted on the deployed TokenTuner application using Google Chrome DevTools.
+
+### Homepage
+
+| Category | Score |
+|---|---:|
+| Performance | 100 |
+| Accessibility | 95 |
+| Best Practices | 100 |
+| SEO | 100 |
+
+**Performance metrics:**
+
+| Metric | Result |
+|---|---:|
+| First Contentful Paint | 0.3 s |
+| Largest Contentful Paint | 0.3 s |
+| Total Blocking Time | 0 ms |
+| Cumulative Layout Shift | 0 |
+| Speed Index | 0.3 s |
+
+### Analyzer Page
+
+| Category | Score |
+|---|---:|
+| Performance | 99 |
+| Accessibility | 84 |
+| Best Practices | 100 |
+| SEO | 100 |
+
+**Performance metrics:**
+
+| Metric | Result |
+|---|---:|
+| First Contentful Paint | 1.3 s |
+| Largest Contentful Paint | 1.3 s |
+| Total Blocking Time | 140 ms |
+| Cumulative Layout Shift | 0 |
+| Speed Index | 1.5 s |
+
+The audits were performed in mobile mode. Results represent the tested deployment and may vary across devices, network conditions, and subsequent deployments.
