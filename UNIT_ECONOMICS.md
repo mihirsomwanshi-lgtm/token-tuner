@@ -57,8 +57,7 @@ Potential operating costs include hosting, database usage, email delivery, monit
 
 The core calculator uses deterministic TypeScript calculations and does not require an LLM API call. Manual workload entry remains available when AI extraction is unavailable.
 
-Before enabling AI extraction at scale, TokenTuner must measure cost per successful extraction and enforce a hard daily spending limit.
-
+Before enabling AI extraction at scale, TokenTuner has implemented a Supabase-backed $5/day AI spending budget. Its complete reservation and settlement lifecycle still needs verification through a successful live AI request. Cost per successful extraction must also be measured before increasing usage.
 AI extraction unit economics should be tracked as:
 
 - Cost per successful extraction = Total AI API spending / Successful extractions.
