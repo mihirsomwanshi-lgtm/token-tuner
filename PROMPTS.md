@@ -150,7 +150,7 @@ Known prompt limitations:
 - The current schema does not distinguish user-provided values from AI-inferred values.
 - Unknown repeated-input and batch-eligible shares default to zero.
 - Zod checks structure and allowed values, but cannot establish that estimated token counts or model names are factually correct.
-- The current implementation does not include a dedicated hard $5/day LLM spending cap or persistent rate limit for the intake endpoint.
+-The implementation includes a Supabase-backed $5/day LLM spending budget using database reservations and usage settlement. However, the complete budget lifecycle has not yet been verified through a successful live OpenAI request. Persistent distributed rate limiting for the AI intake endpoint has not yet been verified.
 
 No unverified prompt experiments or benchmark results are claimed.
 
