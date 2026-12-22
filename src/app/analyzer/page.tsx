@@ -366,7 +366,7 @@ quality: workload.quality,
     Describe your AI workload in plain English. We&apos;ll extract editable estimates for the cost analyzer.
   </p>
 
-  <textarea
+  
     
 <label
   htmlFor="ai-description"
