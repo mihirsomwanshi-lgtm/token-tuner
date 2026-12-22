@@ -67,6 +67,8 @@ Results are estimates, not guaranteed billing amounts. Provider prices, model av
 
 Always check current provider pricing and compare estimates with your actual usage and invoices before making a production decision.
 
+TokenTuner does not currently connect to your provider billing accounts or track live API usage. Cost estimates are based on the workload information you enter, not automatically imported billing data.
+
 ## Final Call to Action
 
 ### Make your AI budget work smarter.
