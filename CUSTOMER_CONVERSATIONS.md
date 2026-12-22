@@ -3,6 +3,7 @@
 ## Research overview
 
 This document summarizes three customer conversations conducted to understand LLM API spending, model selection, cost management and willingness to use TokenTuner.
+All three conversations were conducted in person. Interview dates and company names were not recorded.
 
 The three participants reported a combined monthly LLM API spend of **₹2,297**.
 
