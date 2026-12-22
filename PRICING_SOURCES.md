@@ -29,7 +29,7 @@ The following standard input and output prices are used by the application.
 | OpenAI | GPT-5.4 mini | 0.75 | 4.50 | 2026-12-20 |
 | Anthropic | Claude Sonnet 5 | 2.00 | 10.00 | 2026-12-20 |
 | Anthropic | Claude Haiku 4.5 | 1.00 | 5.00 | 2026-12-20 |
-| DeepSeek | DeepSeek V4.1 Flash | 0.30 | 1.20 | 2026-12-20 |
+| DeepSeek | DeepSeek V4.1 Flash 1214 | 0.30 | 1.20 | 2026-12-20 |
 | DeepSeek | DeepSeek V4 Pro | 1.32 | 3.96 | 2026-12-20 |
 | Google Gemini | Gemini 3.8 Flash | 0.75 | 3.75 | 2026-12-21 |
 | Mistral | Mistral Small 4 | 0.15 | 0.60 | 2026-12-21 |
