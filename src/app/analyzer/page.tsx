@@ -350,34 +350,7 @@ quality: workload.quality,
         </div>
 
         <div className="space-y-7">
-          <div className="rounded-xl border border-gray-200 p-5 space-y-4">
-  <h2 className="text-lg font-semibold">Describe your AI workload</h2>
-  <p className="text-sm text-gray-500">
-    Explain what your application does and how it uses AI. We’ll try to
-    extract the workload details for you.
-  </p>
-
-  <textarea
-    value={description}
-    onChange={(e) => setDescription(e.target.value)}
-    placeholder="Example: My chatbot handles 10,000 requests per month. Each request uses around 1,000 input tokens and 500 output tokens..."
-    rows={4}
-    className="w-full rounded-lg border border-gray-300 p-3 text-sm"
-  />
-
-  <button
-    type="button"
-    onClick={analyzeDescription}
-    disabled={intakeLoading}
-    className="rounded-lg bg-blue-600 px-5 py-2.5 text-white disabled:opacity-50"
-  >
-    {intakeLoading ? "Analyzing..." : "Extract workload with AI"}
-  </button>
-
-  {intakeMessage && (
-    <p className="text-sm text-gray-600">{intakeMessage}</p>
-  )}
-</div>
+         
           {workloads.map((workload, index) => (
             <section
               key={workload.id}
