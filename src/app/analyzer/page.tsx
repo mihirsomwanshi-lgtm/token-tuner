@@ -386,15 +386,6 @@ quality: workload.quality,
 />
 
 
-<textarea
-  id="ai-description"
-  value={aiDescription}
-  onChange={(e) => setAiDescription(e.target.value)}
-  placeholder="Example: I run a customer support chatbot handling 10,000 requests per month..."
-  rows={4}
-  maxLength={2000}
-  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none focus:border-teal-400"
-/>
  
   <div className="mt-3 flex items-center justify-between gap-3">
   <span className="text-xs text-slate-300">
