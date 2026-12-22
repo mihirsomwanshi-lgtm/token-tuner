@@ -3,7 +3,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Plus, Trash2, Calculator } from "lucide-react";
+import { ArrowLeft, Plus, Trash2, Calculator, Sparkles } from "lucide-react";
 import { MODEL_PRICING } from "@/lib/model-pricing";
 import { calculateMonthlyCost } from "@/lib/cost-engine";
 import { optimizeWorkload } from "@/lib/optimizer";
