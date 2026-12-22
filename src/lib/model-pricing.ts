@@ -44,7 +44,7 @@ export const MODEL_PRICING: ModelPrice[] = [
   {
     id: "deepseek-flash",
     provider: "DeepSeek",
-    model: "DeepSeek V4.1 Flash",
+    model: "DeepSeek V4.1 Flash 1214",
     inputPerMillionUsd: 0.30,
     outputPerMillionUsd: 1.20,
     source: "https://api-docs.deepseek.com/quick_start/pricing/",
