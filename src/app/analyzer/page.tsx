@@ -52,61 +52,7 @@ export default function AnalyzerPage() {
 const [workloadsLoaded, setWorkloadsLoaded] = useState(false);
 const [saving, setSaving] = useState(false);
 const [shareLink, setShareLink] = useState("");
-const [email, setEmail] = useState("");
-  
-  setIntakeLoading(true);
-  setIntakeMessage("");
 
-  try {
-    const response = await fetch("/api/intake", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ description }),
-    });
-
-    const data = await response.json();
-
-    if (!response.ok || !data.success) {
-      setIntakeMessage(
-        data.message || "AI intake unavailable. Please use manual entry."
-      );
-      return;
-    }
-
-    const extracted = data.workload;
-    const matchingModel = MODEL_PRICING.find(
-      (item) =>
-        item.provider === extracted.provider &&
-        item.model === extracted.model
-    );
-    const fallbackModel = MODEL_PRICING.find(
-      (item) => item.provider === extracted.provider
-    );
-
-    setWorkloads([
-      {
-        id: Date.now(),
-        name: extracted.name,
-        provider: extracted.provider,
-        model: matchingModel?.id ?? fallbackModel?.id ?? "",
-        requests: String(extracted.monthlyRequests),
-        inputTokens: String(extracted.averageInputTokens),
-        outputTokens: String(extracted.averageOutputTokens),
-        task: extracted.task,
-        quality: extracted.quality,
-        cacheShare: String(extracted.repeatedInputShare),
-        batchShare: String(extracted.batchEligibleShare),
-      },
-    ]);
-setIntakeMessage(
-  `Extracted: ${extracted.name} | ${extracted.provider} | ${extracted.model} | ${extracted.monthlyRequests} requests | ${extracted.averageInputTokens} input tokens | ${extracted.averageOutputTokens} output tokens`
-);
-  } catch {
-    setIntakeMessage("AI intake failed. Please use manual entry.");
-  } finally {
-    setIntakeLoading(false);
-  }
-}
 const [sendingEmail, setSendingEmail] = useState(false);
 
 async function saveReport() {
