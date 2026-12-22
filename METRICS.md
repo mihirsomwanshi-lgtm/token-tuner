@@ -74,7 +74,7 @@ Monitor:
 - Monthly recurring revenue and paying customers if monetization is introduced.
 - Customer acquisition cost and gross margin when sufficient business data exists.
 
-The optional AI intake has a $5 daily spending cap implemented through Supabase budget reservation and settlement functions. However, the complete budget flow has not yet been verified with a successful live AI request. It should be tested before relying on it in production.
+The optional AI intake has a Supabase-backed $5 daily spending budget implemented through reservation and settlement functions. The complete budget lifecycle has not yet been verified through a successful live AI request.
 
 ## 6. Pivot Metric
 
