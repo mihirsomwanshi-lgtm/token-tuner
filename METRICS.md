@@ -12,6 +12,8 @@ The initial focus is product value, activation, reliability, and user feedback r
 
 This measures the number of completed cost analyses per week. A successful analysis means a visitor has entered a workload and received a cost estimate and optimization results.
 
+A unique analysis should be counted once when a workload produces a valid cost estimate and optimization results. Repeated page visits should not count as completed analyses. Until analytics instrumentation is implemented, this metric cannot be measured reliably.
+
 This metric reflects TokenTuner's primary value: helping users understand and compare estimated LLM costs.
 
 The target should initially be to increase successful analyses week over week while maintaining calculation reliability.
@@ -72,7 +74,7 @@ Monitor:
 - Monthly recurring revenue and paying customers if monetization is introduced.
 - Customer acquisition cost and gross margin when sufficient business data exists.
 
-The optional AI intake should have a configurable spending limit. This is an important engineering requirement, not a metric that should be assumed to be implemented.
+The optional AI intake has a $5 daily spending cap implemented through Supabase budget reservation and settlement functions. However, the complete budget flow has not yet been verified with a successful live AI request. It should be tested before relying on it in production.
 
 ## 6. Pivot Metric
 
@@ -91,6 +93,8 @@ These are proposed targets, not measured results:
 - Zero known cases of private email information appearing on public reports.
 - All automated tests passing.
 - Successful report-sharing and email-delivery tests.
+  
+These targets will be evaluated using application logs, automated tests, and verified analytics after instrumentation is implemented. They are proposed acceptance criteria, not current production measurements.
 
 ## 8. Review Process
 
