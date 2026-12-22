@@ -105,8 +105,9 @@ const [email, setEmail] = useState("");
         batchShare: String(extracted.batchEligibleShare),
       },
     ]);
-
-    setIntakeMessage("Workload details extracted. Please review them.");
+setIntakeMessage(
+  `Extracted: ${extracted.name} | ${extracted.provider} | ${extracted.model} | ${extracted.monthlyRequests} requests | ${extracted.averageInputTokens} input tokens | ${extracted.averageOutputTokens} output tokens`
+);
   } catch {
     setIntakeMessage("AI intake failed. Please use manual entry.");
   } finally {
