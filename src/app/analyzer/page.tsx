@@ -39,9 +39,7 @@ export default function AnalyzerPage() {
   const [workloads, setWorkloads] = useState<Workload[]>([
     newWorkload(1),
   ]);
-  const [description, setDescription] = useState("");
-const [intakeLoading, setIntakeLoading] = useState(false);
-const [intakeMessage, setIntakeMessage] = useState("");
+ 
  const [results, setResults] = useState<
   {
     name: string;
