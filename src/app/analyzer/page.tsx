@@ -427,25 +427,34 @@ quality: workload.quality,
               </div>
 
               <div className="grid gap-5 sm:grid-cols-2">
-                <div className="sm:col-span-2">
-                  <label className="mb-2 block text-sm text-slate-300">
-                    Workload name
-                  </label>
-                  <input
-                    value={workload.name}
-                    onChange={(e) =>
-                      updateWorkload(workload.id, "name", e.target.value)
-                    }
-                    placeholder="e.g. Customer support chatbot"
-                    className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 outline-none focus:border-teal-400"
-                  />
-                </div>
+               <div className="sm:col-span-2">
+  <label
+    htmlFor={`workload-name-${workload.id}`}
+    className="mb-2 block text-sm text-slate-300"
+  >
+    Workload name
+  </label>
+
+  <input
+    id={`workload-name-${workload.id}`}
+    value={workload.name}
+    onChange={(e) =>
+      updateWorkload(workload.id, "name", e.target.value)
+    }
+    placeholder="e.g. Customer support chatbot"
+    className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 outline-none focus:border-teal-400"
+  />
+</div>
 
                 <div>
-                  <label className="mb-2 block text-sm text-slate-300">
-                    AI provider
-                  </label>
+                  <label
+  htmlFor={`provider-${workload.id}`}
+  className="mb-2 block text-sm text-slate-300"
+>
+  AI provider
+</label>
                   <select
+                    id={`provider-${workload.id}`}
                     value={workload.provider}
                     onChange={(e) =>
                       updateWorkload(workload.id, "provider", e.target.value)
@@ -460,11 +469,15 @@ quality: workload.quality,
 
                 
 <div>
-  <label className="mb-2 block text-sm text-slate-300">
-    Model
-  </label>
+<label
+  htmlFor={`model-${workload.id}`}
+  className="mb-2 block text-sm text-slate-300"
+>
+  Model
+</label>
 
   <select
+    id={`model-${workload.id}`}
     value={workload.model}
     onChange={(e) =>
       updateWorkload(workload.id, "model", e.target.value)
@@ -485,31 +498,41 @@ quality: workload.quality,
                   ["Average input tokens per request", "inputTokens"],
                   ["Average output tokens per request", "outputTokens"],
                 ].map(([label, field]) => (
-                  <div key={field}>
-                    <label className="mb-2 block text-sm text-slate-300">
-                      {label}
-                    </label>
-                    <input
-                      type="number"
-                      min="0"
-                      value={workload[field as keyof Workload]}
-                      onChange={(e) =>
-                        updateWorkload(
-                          workload.id,
-                          field as keyof Workload,
-                          e.target.value
-                        )
-                      }
-                      className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 outline-none focus:border-teal-400"
-                    />
-                  </div>
-                ))}
+                  
+                 <div key={field}>
+    <label
+      htmlFor={`${field}-${workload.id}`}
+      className="mb-2 block text-sm text-slate-300"
+    >
+      {label}
+    </label>
 
+    <input
+      id={`${field}-${workload.id}`}
+      type="number"
+      min="0"
+      value={workload[field as keyof Workload]}
+      onChange={(e) =>
+        updateWorkload(
+          workload.id,
+          field as keyof Workload,
+          e.target.value
+        )
+      }
+      className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 outline-none focus:border-teal-400"
+    />
+  </div>
+))}
                 <div>
-                  <label className="mb-2 block text-sm text-slate-300">
-                    Task type
-                  </label>
+                  <label
+                    <label
+  htmlFor={`task-${workload.id}`}
+  className="mb-2 block text-sm text-slate-300"
+>
+  Task type
+</label>
                   <select
+                    id={`task-${workload.id}`}
                     value={workload.task}
                     onChange={(e) =>
                       updateWorkload(workload.id, "task", e.target.value)
@@ -523,10 +546,14 @@ quality: workload.quality,
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm text-slate-300">
-                    Quality requirement
-                  </label>
+                 <label
+  htmlFor={`quality-${workload.id}`}
+  className="mb-2 block text-sm text-slate-300"
+>
+  Quality requirement
+</label>
                   <select
+                    id={`quality-${workload.id}`}
                     value={workload.quality}
                     onChange={(e) =>
                       updateWorkload(workload.id, "quality", e.target.value)
@@ -540,10 +567,14 @@ quality: workload.quality,
                 </div>
 
 <div>
-  <label className="mb-2 block text-sm text-slate-300">
-    Repeated input tokens (%)
-  </label>
+ <label
+  htmlFor={`cache-${workload.id}`}
+  className="mb-2 block text-sm text-slate-300"
+>
+  Repeated input tokens (%)
+</label>
   <input
+    id={`cache-${workload.id}`}
     type="number"
     min="0"
     max="100"
@@ -556,10 +587,14 @@ quality: workload.quality,
 </div>
 
 <div>
-  <label className="mb-2 block text-sm text-slate-300">
-    Requests eligible for 24-hour batch (%)
-  </label>
+ <label
+  htmlFor={`batch-${workload.id}`}
+  className="mb-2 block text-sm text-slate-300"
+>
+  Requests eligible for 24-hour batch (%)
+</label>
   <input
+    id={`batch-${workload.id}`}
     type="number"
     min="0"
     max="100"
@@ -602,11 +637,15 @@ quality: workload.quality,
       {shareLink}
     </a>
     <div className="mt-6">
-  <label className="mb-2 block text-white">
-    Email my report
-  </label>
+<label
+  htmlFor="report-email"
+  className="mb-2 block text-white"
+>
+  Email my report
+</label>
 
   <input
+    id="report-email"
     type="email"
     value={email}
     onChange={(e) => setEmail(e.target.value)}
