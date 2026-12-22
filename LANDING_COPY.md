@@ -93,7 +93,7 @@ When you save a report, its workload and report data are stored in the applicati
 
 ### 4. Does TokenTuner send my API keys to AI providers?
 
-Cost calculations use the workload details and pricing data entered into TokenTuner; they do not require your personal provider API keys. Optional AI-assisted intake uses the application's configured AI service. Do not enter API keys into the workload description.
+Optional AI-assisted intake is designed to use the application's configured AI service when available. If AI extraction is unavailable, users can enter workload details manually.
 
 ### 5. Does TokenTuner guarantee that I will save money?
 
