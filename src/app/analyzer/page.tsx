@@ -53,12 +53,7 @@ const [workloadsLoaded, setWorkloadsLoaded] = useState(false);
 const [saving, setSaving] = useState(false);
 const [shareLink, setShareLink] = useState("");
 const [email, setEmail] = useState("");
-  async function analyzeDescription() {
-  if (description.trim().length < 10) {
-    setIntakeMessage("Please enter at least 10 characters.");
-    return;
-  }
-
+  
   setIntakeLoading(true);
   setIntakeMessage("");
 
