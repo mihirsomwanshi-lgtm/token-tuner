@@ -647,20 +647,7 @@ quality: workload.quality,
   </p>
 </div>
       
-      <div className="mt-5 rounded-lg border border-teal-400/30 bg-teal-400/5 p-4">
-  <h3 className="text-sm font-semibold text-teal-300">
-    Meterline committed capacity offer
-  </h3>
-  <p className="mt-2 text-sm text-slate-300">
-    Eligible workloads may qualify for a 20% discount through
-    Meterline committed capacity.
-  </p>
-  <p className="mt-2 text-xs text-slate-400">
-    Illustrative offer only. Eligibility and final pricing depend
-    on Meterline terms. This discount is not included in the
-    optimized cost or savings calculations above.
-  </p>
-</div>
+    
     </div>
 
     <p className="mt-4 text-sm text-slate-400">
