@@ -1,56 +1,55 @@
-# TokenTuner — Project Retrospective
+## 1. What was the hardest bug you encountered?
 
-## 1. What went well?
+The hardest bug I encountered was a rendering compatibility issue involving Next.js 16 Cache Components. I was implementing the public report page and dynamic Open Graph image for sharing reports on social media. Some of the runtime configuration I initially considered was incompatible with the newer Next.js rendering behavior.
 
-Building TokenTuner helped me understand how a full-stack web application can be developed step by step. I successfully set up a Next.js project using TypeScript and created the main landing page and analyzer interface. I also learned how to organize application code into separate components and library files instead of putting all the functionality in one place.
+The issue took time to understand because the application needed to support both dynamic report content and social preview generation. I investigated the compatibility problem and adjusted the implementation by removing the incompatible Edge runtime declaration from the Open Graph image route. I then verified that the production build completed successfully.
 
-One of the most useful achievements was implementing a deterministic cost calculation system. It calculates estimated monthly spending using request volume, input tokens, output tokens, and model pricing. I separated these calculations from AI-generated information, which makes the financial logic easier to test and explain.
+This experience taught me that framework versions and rendering behavior matter when implementing server-side features. I also learned to investigate the actual error rather than repeatedly trying configuration changes without understanding their effect.
 
-I also integrated Supabase to store reports and implemented public report-sharing links. Resend was added for sending report links through email. These integrations helped me understand how a frontend application communicates with external services through backend API routes.
+## 2. What decision did you reverse, and why?
 
-Another positive result was setting up automated tests using Vitest. The project now has 20 passing automated tests across four test files. I also successfully ran ESLint and the production build without errors. Overall, completing the main working features gave me confidence in building and testing a full-stack application.
+Initially, I wanted the plain-English AI intake feature to be the main way users entered their workloads. The idea was that users could describe their usage in ordinary language and the application would extract the required structured information automatically.
 
-## 2. What was the most challenging part?
+However, I encountered an OpenAI API insufficient-quota error because I did not have available API credits for successful live testing. I realized that making the entire application dependent on AI intake would prevent users from accessing the main cost-analysis functionality.
 
-The most challenging part was connecting different external services and understanding how they work together. Supabase required database configuration, environment variables, and separate handling of public and server-side credentials. Resend also required API configuration and an understanding of email delivery restrictions.
+I therefore kept manual workload entry available as a fallback and added handling for AI intake failures. This allowed users to enter their workload details directly and still receive cost calculations and optimization recommendations.
 
-Another challenge was working with AI-powered intake without having available OpenAI API credits. The original idea was to let users describe their workloads in plain English and convert those descriptions into structured information. However, the API returned an insufficient-quota error. Instead of spending money to continue, I kept manual workload entry available and implemented fallback handling so that the rest of the application could still be used.
+I reversed this decision because reliability and usability were more important than making one feature mandatory. I learned that an AI-powered application should still provide useful functionality when its AI service is unavailable.
 
-Understanding newer Next.js behavior was also difficult. I encountered a rendering compatibility issue involving Next.js 16 Cache Components. Some configuration approaches I initially considered did not work with the version of Next.js being used, so I had to investigate the problem and adjust the implementation.
+## 3. How did your intake prompt evolve? Include a failed input.
 
-I also found that building an optimizer involves more than comparing prices. Caching, batch processing, model selection, and quality requirements must be handled carefully to avoid misleading savings estimates. These challenges taught me the importance of debugging, validating assumptions, and keeping the application usable when external services are unavailable.
+My initial AI intake prompt was relatively simple. I wanted users to describe their LLM usage in plain English and have the application extract the workload information.
 
-## 3. What would I improve with more time?
+As I developed the feature, I realized that a general text response was not sufficient for reliable cost calculations. The application needed specific structured fields, including provider, model, request volume, input tokens, and output tokens.
 
-With more development time, I would first improve the accuracy and completeness of the model pricing catalogue. Pricing changes frequently, so I would verify every model's input and output prices against official provider documentation and record when each price was last checked. I would also improve the model-quality tiers using reliable benchmark evidence instead of relying only on price differences.
+I therefore improved the prompt to request structured JSON output containing the required workload fields. I also added schema validation using Zod so that the application could check the extracted data before using it. Invalid or incomplete AI output should not be treated as valid workload information.
 
-I would strengthen the optimization engine by adding more accurate model eligibility rules for different workload types. For example, a model that is inexpensive may not necessarily provide sufficient quality for complex coding or agentic tasks. The recommendations should clearly explain their assumptions and limitations.
+One important limitation I encountered was that live testing was restricted by an OpenAI insufficient-quota error. This meant I could not fully verify successful live extraction. I kept manual workload entry available so users could still use the analyzer.
 
-I would also improve backend security. The current prototype uses basic in-memory rate limiting, which is not sufficient for a production application with multiple server instances. I would replace it with a persistent rate-limiting solution and add stronger request validation, safer public-report handling, and additional protection against automated abuse.
+This taught me that good prompting is not just about asking an AI model a question. The output must also follow a predictable structure and be validated before the application depends on it.
 
-Another improvement would be to add more automated API tests, especially for report creation, email delivery, invalid requests, and failure scenarios. I would further verify dynamic social-sharing previews, improve mobile responsiveness, and conduct Lighthouse performance testing. These changes would make TokenTuner more reliable, secure, and useful for real users.
+## 4. How did you use an AI coding tool, and what error did you catch?
 
+I used ChatGPT as an AI coding assistant throughout the development of TokenTuner. I used it to understand implementation approaches, debug errors, improve TypeScript and React code, write and review functions, and help organize project documentation.
 
-## 4. What did I learn?
+ChatGPT helped me work through issues involving Next.js, Supabase integration, API validation, and automated testing. However, I learned that AI-generated code should not be accepted without verification.
 
-This project helped me develop a better understanding of full-stack web development. I learned how to create a Next.js application using TypeScript, organize its pages and components, and implement API routes for server-side functionality. I also gained practical experience using Zod to validate structured input and reject invalid data.
+One example was during the development of the analyzer interface. Some suggested JSX changes resulted in duplicate elements and syntax errors. I caught these issues by running ESLint and checking the production build. I then corrected the duplicate markup and reran the checks.
 
-I learned how Supabase can be used to store application records and how server-side credentials must be protected. Integrating Resend helped me understand how an application can send emails through an external service. I also learned that external services can have configuration requirements and usage restrictions that affect development.
+This taught me that AI coding assistants can improve development speed, but the developer is still responsible for understanding, testing, and verifying the generated code. I used automated checks rather than assuming that code suggested by AI was automatically correct.
 
-A particularly important lesson was how to keep financial calculations deterministic. The cost engine should use defined pricing data and mathematical calculations rather than depending on an AI model to calculate costs. I also learned how caching and batch processing can affect estimated spending, and why optimization assumptions must be clearly explained.
+## 5. What are your self-ratings?
 
-Using Vitest taught me how automated tests can check individual functions and catch errors before deployment. Running ESLint and the production build also helped me understand the importance of checking code quality and application compatibility.
+I would rate my current skills as follows:
 
-Finally, I learned that a large assignment becomes more manageable when divided into smaller tasks. Building, testing, debugging, and documenting features separately made the development process easier to follow.
+- **Programming: 4.5/5** — I was able to build a full-stack application using Next.js, TypeScript, Supabase, and other tools. I also implemented cost calculations, API routes, validation, and automated tests. I still have more to learn about production-level architecture and security.
 
-## 5. What would I do differently if I started again?
+- **Product thinking: 4/5** — I understood the main problem TokenTuner was trying to solve and built features around workload analysis, cost optimization, and report sharing. I also considered fallback behavior when AI services were unavailable.
 
-If I started this project again, I would begin by converting the assignment into a detailed checklist and dividing the work into smaller milestones. This would help me understand all the requirements before writing code and reduce the chance of forgetting important deliverables.
+- **AI tool usage: 3.5/5** — I used ChatGPT to assist with coding, debugging, and documentation. I learned that AI-generated suggestions need to be checked and tested rather than accepted automatically.
 
-I would first create a smaller working prototype with the main workload form, cost calculation, and results page. Once those features were working correctly, I would add external services such as Supabase, email delivery, and AI-powered intake. This would make debugging easier and help me avoid depending on external services too early.
+- **Debugging: 4.1/5** — I worked through issues involving JSX syntax, Next.js rendering compatibility, API validation, and build failures. I used linting, automated tests, and production builds to identify and correct problems.
 
-I would also write automated tests earlier in development. Testing the cost calculations, optimization logic, input validation, and savings calculations from the beginning would make it easier to identify mistakes. I would maintain more accurate development notes and update documentation whenever I completed a major feature.
+- **Communication: 5/5** — I documented implementation decisions, limitations, pricing assumptions, and development progress. I also conducted three genuine customer conversations and used feedback to understand the problem better.
 
-Another improvement would be to verify provider pricing and model capabilities carefully before using them in recommendations. I would also plan security requirements earlier, including request limits, input validation, protection of API keys, and safe handling of public reports.
-
-Finally, I would reserve dedicated time for deployment, documentation, and final testing instead of treating them as last-minute tasks. Overall, I would follow a more structured development process and validate each feature before moving to the next one.
+These ratings represent my current confidence after completing the project. They are self-assessments, not formal evaluations. I recognize that I still need to improve my experience with production security, financial accuracy, and independent model benchmarking.
