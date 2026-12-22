@@ -211,7 +211,7 @@ Lighthouse mobile audits were conducted on the deployed TokenTuner application u
 | Category | Score |
 |---|---:|
 | Performance | 99 |
-| Accessibility | 84 |
+| Accessibility | 100 |
 | Best Practices | 100 |
 | SEO | 100 |
 
