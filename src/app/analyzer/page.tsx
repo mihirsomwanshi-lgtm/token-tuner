@@ -395,8 +395,7 @@ quality: workload.quality,
   maxLength={2000}
   className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none focus:border-teal-400"
 />
-  />
-
+ 
   <div className="mt-3 flex items-center justify-between gap-3">
   <span className="text-xs text-slate-300">
   {aiDescription.length}/2000 characters
