@@ -536,13 +536,13 @@ quality: workload.quality,
   </div>
 ))}
                 <div>
-                  <label
-                    
-  htmlFor={`task-${workload.id}`}
-  className="mb-2 block text-sm text-slate-300"
->
-  Task type
-</label>
+  <label
+    htmlFor={`task-${workload.id}`}
+    className="mb-2 block text-sm text-slate-300"
+  >
+    Task type
+  </label>
+  
                   <select
                     id={`task-${workload.id}`}
                     value={workload.task}
